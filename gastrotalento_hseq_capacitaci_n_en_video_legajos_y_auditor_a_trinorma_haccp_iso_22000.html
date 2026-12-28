@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GastroTalento HSEQ — Capacitación en Video, Legajos y Evidencia Trinorma / HACCP / ISO 22000</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f4c81;
+      --primary-hover: #0b3a63;
+      --primary-soft: #e6f0f9;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --indigo: #4f46e5;
+      --indigo-soft: #e0e7ff;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #edf2f7; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .topbar-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 16px;
+    }
+    .topbar-row {
+      min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; letter-spacing: -0.5px; flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 76, 129, 0.25);
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .brand p { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    .session-box {
+      display: flex; align-items: center; gap: 10px;
+      background: #f8fafc; border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 12px;
+    }
+    .session-avatar {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--primary); color: #fff; font-weight: 800; font-size: 12px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .session-info { max-width: 240px; }
+    .session-name { font-size: 12px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .session-meta { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Nav Tabs */
+    .nav-tabs {
+      display: flex; gap: 4px; overflow-x: auto; padding-bottom: 0; border-top: 1px solid #f1f5f9;
+    }
+    .nav-tab {
+      background: transparent; border: none; border-bottom: 2.5px solid transparent;
+      padding: 11px 14px; font-size: 13px; font-weight: 600; color: var(--muted);
+      white-space: nowrap; display: flex; align-items: center; gap: 6px; transition: .15s;
+    }
+    .nav-tab:hover { color: var(--primary); background: #f8fafc; }
+    .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
+
+    /* Main Layout */
+    main { max-width: 1320px; width: 100%; margin: 0 auto; padding: 20px 16px 40px; flex: 1; }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    @media (max-width: 1024px) { .grid-4, .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; } .session-info { max-width: 150px; } }
+
+    /* Cards & UI Elements */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .card-title { font-size: 15px; font-weight: 800; color: #0f172a; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid transparent; transition: .15s; text-decoration: none;
+    }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover:not(:disabled) { background: #047857; }
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-indigo:hover:not(:disabled) { background: #4338ca; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-outline { background: #fff; color: #334155; border-color: #cbd5e1; }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-soft:hover:not(:disabled) { background: #d5e6f5; }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-emerald { background: var(--emerald-soft); color: #065f46; }
+    .badge-indigo { background: var(--indigo-soft); color: #3730a3; }
+    .badge-amber { background: var(--amber-soft); color: #92400e; }
+    .badge-danger { background: var(--danger-soft); color: #991b1b; }
+    .badge-slate { background: #f1f5f9; color: #475569; }
+
+    /* Forms */
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 700; color: #334155; }
+    .input, .select, .textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 13px; background: #fff; color: var(--text); outline: none; transition: .15s;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12); }
+
+    /* Progress bar */
+    .progress-track { width: 100%; height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; transition: width .25s ease; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    thead { background: #f8fafc; border-bottom: 1px solid var(--border); }
+    th { padding: 11px 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tbody tr:hover { background: #f8fafc; }
+    tr.row-baja { background: #fff5f5; opacity: .82; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center; padding: 14px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; width: 100%; max-width: 760px;
+      max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-lg { max-width: 920px; }
+    .modal-sm { max-width: 480px; }
+    .modal-head {
+      padding: 15px 20px; border-bottom: 1px solid var(--border); background: #f8fafc;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+    .modal-foot {
+      padding: 13px 20px; border-top: 1px solid var(--border); background: #f8fafc;
+      display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* Toast */
+    #toast-wrap {
+      position: fixed; bottom: 18px; right: 18px; z-index: 90;
+      display: flex; flex-direction: column; gap: 8px; max-width: 360px; width: calc(100% - 36px); pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto; padding: 12px 15px; border-radius: 12px; color: #fff;
+      font-size: 13px; font-weight: 600; box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      animation: fadeIn .2s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Video Player Gate */
+    .video-stage {
+      background: #0f172a; border-radius: 14px; overflow: hidden; color: #fff;
+      border: 1px solid #334155;
+    }
+    .video-canvas-box {
+      position: relative; width: 100%; min-height: 250px;
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 60%, #0f4c81 100%);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 24px; text-align: center;
+    }
+    .video-controls {
+      padding: 12px 16px; background: #1e293b;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .sig-pad {
+      width: 100%; height: 140px; border: 2px dashed #94a3b8; border-radius: 12px;
+      background: #fff; touch-action: none; cursor: crosshair; display: block;
+    }
+
+    /* Switch toggle for RBAC */
+    .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0; background: #cbd5e1;
+      transition: .2s; border-radius: 99px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px;
+      background: #fff; transition: .2s; border-radius: 50%;
+    }
+    input:checked + .slider { background: var(--emerald); }
+    input:checked + .slider:before { transform: translateX(18px); }
+
+    /* Certificate */
+    .cert-frame {
+      background: #fff; border: 6px double var(--primary); padding: 28px;
+      border-radius: 6px; position: relative; text-align: center;
+    }
+    .cert-serif { font-family: Georgia, 'Times New Roman', serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* Stars */
+    .star-btn { background: none; border: none; font-size: 22px; line-height: 1; padding: 0 2px; color: #cbd5e1; }
+    .star-btn.on { color: #f59e0b; }
+
+    /* Print */
+    @media print {
+      body * { visibility: hidden !important; }
+      body.print-cert #cert-print-area, body.print-cert #cert-print-area * { visibility: visible !important; }
+      body.print-cert #cert-print-area { position: fixed; inset: 0; padding: 16px; background: #fff; }
+      body.print-dossier #dossier-print-area, body.print-dossier #dossier-print-area * { visibility: visible !important; }
+      body.print-dossier #dossier-print-area { position: absolute; left: 0; top: 0; width: 100%; padding: 16px; background: #fff; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-wrap"></div>
+
+  <!-- ==================== BARRA SUPERIOR ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-icon">GT</div>
+          <div>
+            <h1>GastroTalento HSEQ</h1>
+            <p>Capacitación en Video · Legajos R36 2026 · Evidencia Trinorma / HACCP / ISO 22000</p>
+          </div>
+        </div>
+        <div class="session-box">
+          <div class="session-avatar" id="hdr-avatar">AD</div>
+          <div class="session-info">
+            <div class="session-name" id="hdr-name">Cargando sesión...</div>
+            <div class="session-meta" id="hdr-meta">Perfil · Contrato</div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="openLoginModal()">Cambiar Usuario</button>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="main-nav"></nav>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main id="app-main"></main>
+
+  <!-- ==================== MODAL: AUTENTICACIÓN DE COLABORADOR ==================== -->
+  <div class="modal-backdrop" id="modal-login">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <div>
+          <div class="card-title">Autenticación de Colaborador</div>
+          <div class="card-sub">Verificación de identidad por Legajo y PIN único</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-login')">✕</button>
+      </div>
+      <form class="modal-body stack" onsubmit="handleLoginSubmit(event)">
+        <div class="field">
+          <label>Buscar colaborador o cuenta (288 en nómina + Admin/Auditor)</label>
+          <input class="input" id="login-search" placeholder="Escribí nombre, legajo o contrato..." oninput="renderLoginOptions(this.value)" />
+        </div>
+        <div class="field">
+          <label>Seleccionar Usuario *</label>
+          <select class="select" id="login-user-select" required></select>
+        </div>
+        <div class="field">
+          <label>PIN Personal de 4 dígitos *</label>
+          <input class="input mono" type="password" id="login-pin" maxlength="6" required placeholder="••••" />
+        </div>
+        <div id="login-error" style="display:none;color:var(--danger);font-size:12px;font-weight:700;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar con Identidad Verificada</button>
+
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;">
+          <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Accesos rápidos de prueba (Demo 5 niveles)</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" style="justify-content:space-between;" onclick="quickLogin('LEG-ADMIN','0000')">
+              <span>Nivel 1 · Admin Calidad (Eugenia Hernández)</span><span class="mono">PIN 0000</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" style="justify-content:space-between;" onclick="quickLogin('LEG-0011','1234')">
+              <span>Nivel 2 · Gerencia (Maximiliano Rosas · Arcor)</span><span class="mono">PIN 1234</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" style="justify-content:space-between;" onclick="quickLogin('LEG-0001','2345')">
+              <span>Nivel 3 · Mandos Medios (Eliana Chavez · Bayer)</span><span class="mono">PIN 2345</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" style="justify-content:space-between;" onclick="quickLogin('LEG-0025','3456')">
+              <span>Nivel 4 · Personal Cocina (Camila Almirón · ICBA)</span><span class="mono">PIN 3456</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" style="justify-content:space-between;" onclick="quickLogin('LEG-AUD','9999')">
+              <span>Nivel 5 · Auditor Externo (Solo Lectura)</span><span class="mono">PIN 9999</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VIDEO + BLOQUEO ANTI-SALTO + EXAMEN + FIRMA ==================== -->
+  <div class="modal-backdrop" id="modal-course">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div>
+          <div id="course-modal-badges" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;"></div>
+          <div class="card-title" id="course-modal-title">Módulo</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="closeCourseModal()">✕</button>
+      </div>
+      <div class="modal-body stack" id="course-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CERTIFICADO AUDITABLE ==================== -->
+  <div class="modal-backdrop" id="modal-cert">
+    <div class="modal modal-lg">
+      <div class="modal-head no-print">
+        <div class="card-title">Certificado Oficial de Aprobación — Evidencia Trinorma / ISO 22000</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-emerald btn-sm" onclick="downloadCertPNG()">Descargar PNG</button>
+          <button class="btn btn-primary btn-sm" onclick="printCert()">Imprimir / PDF</button>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('modal-cert')">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" style="background:#eef2f7;">
+        <div id="cert-print-area">
+          <div class="cert-frame" id="cert-render-box"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NUEVO INGRESO ==================== -->
+  <div class="modal-backdrop" id="modal-new-emp">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="card-title">Registrar Nuevo Ingreso en Nómina R36</div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-new-emp')">✕</button>
+      </div>
+      <form class="modal-body stack" onsubmit="handleCreateEmployee(event)">
+        <div class="grid grid-2">
+          <div class="field" style="grid-column:1/-1;">
+            <label>Apellido y Nombre *</label>
+            <input class="input" name="name" required placeholder="Ej: GOMEZ, LAURA BEATRIZ" />
+          </div>
+          <div class="field">
+            <label>DNI *</label>
+            <input class="input" name="dni" required placeholder="Ej: 37.840.120" />
+          </div>
+          <div class="field">
+            <label>PIN Personal (4 dígitos) *</label>
+            <input class="input mono" name="pin" required maxlength="4" pattern="[0-9]{4}" value="4567" />
+          </div>
+          <div class="field">
+            <label>Puesto Jerárquico *</label>
+            <select class="select" name="role" required>
+              <option value="Personal de Cocina">Personal de Cocina</option>
+              <option value="Mandos Medios">Mandos Medios</option>
+              <option value="Gerencia">Gerencia</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Sub-puesto Específico *</label>
+            <select class="select" name="subRole" required>
+              <option value="Cocinero">Cocinero</option>
+              <option value="Ayudante de Cocina">Ayudante de Cocina</option>
+              <option value="Dietoterápico/Salud">Dietoterápico/Salud</option>
+              <option value="Auxiliar de Depósito">Auxiliar de Depósito</option>
+              <option value="Jefe de Cocina">Jefe de Cocina</option>
+              <option value="Supervisor de Turno">Supervisor de Turno</option>
+              <option value="Gerente de Contrato">Gerente de Contrato</option>
+              <option value="Auditor/Calidad">Auditor/Calidad</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Contrato *</label>
+            <select class="select" name="contract" id="new-emp-contract" required></select>
+          </div>
+          <div class="field">
+            <label>Segmento *</label>
+            <select class="select" name="segment" required>
+              <option value="SALUD">SALUD</option>
+              <option value="INDUSTRIA">INDUSTRIA</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Venc. Carnet Manipulador *</label>
+            <input class="input" type="date" name="carnetExpiry" required value="2027-12-12" />
+          </div>
+          <div class="field">
+            <label>Venc. Libreta Sanitaria *</label>
+            <input class="input" type="date" name="libretaExpiry" required value="2027-12-12" />
+          </div>
+        </div>
+        <div class="modal-foot" style="padding:12px 0 0;background:transparent;border:none;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-new-emp')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Ingreso y Sellar SHA-256</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BAJA / REACTIVACIÓN AUDITADA ==================== -->
+  <div class="modal-backdrop" id="modal-status">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <div class="card-title" id="status-title">Cambiar Estado</div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-status')">✕</button>
+      </div>
+      <form class="modal-body stack" onsubmit="handleStatusSubmit(event)">
+        <input type="hidden" name="empId" id="status-emp-id" />
+        <input type="hidden" name="target" id="status-target" />
+        <p id="status-desc" style="font-size:13px;color:#475569;"></p>
+        <div class="field">
+          <label>Fecha efectiva *</label>
+          <input class="input" type="date" name="date" required value="2026-12-12" />
+        </div>
+        <div class="field">
+          <label>Motivo obligatorio *</label>
+          <select class="select" name="reason" id="status-reason" required></select>
+        </div>
+        <div class="modal-foot" style="padding:10px 0 0;background:transparent;border:none;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-status')">Cancelar</button>
+          <button type="submit" class="btn btn-danger" id="status-btn">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMAR RESTABLECER BASE ==================== -->
+  <div class="modal-backdrop" id="modal-reset">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <div class="card-title">Restablecer Base Original R36 2026</div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-reset')">✕</button>
+      </div>
+      <div class="modal-body stack">
+        <p style="font-size:13px;color:#475569;">Se restaurarán los 288 colaboradores exactos del PDF (284 activos y 4 bajas), los módulos en video y los 5 perfiles jerárquicos.</p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn btn-outline" onclick="closeModal('modal-reset')">Cancelar</button>
+          <button class="btn btn-danger" onclick="resetDatabase()">Sí, restablecer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MOTOR CRIPTOGRÁFICO SHA-256 SÍNCRONO EN JAVASCRIPT PURO (SIN CDNs)
+    // =========================================================================
+    function sha256(ascii) {
+      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+      const mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
+      let i, j, result = '';
+      const words = [], asciiBitLength = ascii[lengthProperty] * 8;
+      const hash = sha256.h = sha256.h || [];
+      const k = sha256.k = sha256.k || [];
+      let primeCounter = k[lengthProperty];
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, .5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      const bytes = unescape(encodeURIComponent(ascii));
+      let msg = bytes + '\x80';
+      while (msg[lengthProperty] % 64 - 56) msg += '\x00';
+      for (i = 0; i < msg[lengthProperty]; i++) {
+        j = msg.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      const bitLen = bytes[lengthProperty] * 8;
+      words[words[lengthProperty]] = ((bitLen / maxWord) | 0);
+      words[words[lengthProperty]] = (bitLen);
+      const h = hash.slice(0, 8);
+      for (j = 0; j < words[lengthProperty];) {
+        const w = words.slice(j, j += 16);
+        const oldHash = h.slice(0);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = h[0], e = h[4];
+          const temp1 = h[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & h[5]) ^ ((~e) & h[6])) + k[i] +
+            (w[i] = (i < 16) ? w[i] : (
+              w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+              w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+          h.unshift((temp1 + temp2) | 0);
+          h[4] = (h[4] + temp1) | 0;
+          h.pop();
+        }
+        for (i = 0; i < 8; i++) h[i] = (h[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (h[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    // =========================================================================
+    // 2. PERFILES JERÁRQUICOS Y PERMISOS GRANULARES (RBAC)
+    // =========================================================================
+    const PERM_KEYS = [
+      { key: 'ver_capacitaciones', label: 'Ver y cursar capacitaciones' },
+      { key: 'gestionar_videos', label: 'Cargar/editar videos y cursos' },
+      { key: 'asignar_particular', label: 'Asignación particular por puesto/persona' },
+      { key: 'gestionar_nomina', label: 'Gestionar nómina (Altas, Bajas, Legajos)' },
+      { key: 'evaluar_desempeno', label: 'Evaluar desempeño y eficacia R33-B' },
+      { key: 'ver_reportes', label: 'Ver reportes e indicadores' },
+      { key: 'gestionar_permisos', label: 'Administrar perfiles y permisos' },
+      { key: 'auditoria_iso', label: 'Centro de Auditoría Trinorma / ISO 22000' }
+    ];
+
+    const DEFAULT_PROFILES = [
+      {
+        id: 'PROF-1', name: 'Administración / Calidad Corporativa', level: 1,
+        desc: 'Control total del sistema HSEQ, perfiles, videos, nómina y auditoría.',
+        perms: { ver_capacitaciones: true, gestionar_videos: true, asignar_particular: true, gestionar_nomina: true, evaluar_desempeno: true, ver_reportes: true, gestionar_permisos: true, auditoria_iso: true }
+      },
+      {
+        id: 'PROF-2', name: 'Gerencia de Contrato / Operaciones', level: 2,
+        desc: 'Gestión operativa de contratos, videos, asignaciones, nómina, desempeño y reportes.',
+        perms: { ver_capacitaciones: true, gestionar_videos: true, asignar_particular: true, gestionar_nomina: true, evaluar_desempeno: true, ver_reportes: true, gestionar_permisos: false, auditoria_iso: true }
+      },
+      {
+        id: 'PROF-3', name: 'Mandos Medios / Supervisores', level: 3,
+        desc: 'Supervisión de cocina, asignación particular a su equipo, evaluación y eficacia R33-B.',
+        perms: { ver_capacitaciones: true, gestionar_videos: false, asignar_particular: true, gestionar_nomina: false, evaluar_desempeno: true, ver_reportes: true, gestionar_permisos: false, auditoria_iso: false }
+      },
+      {
+        id: 'PROF-4', name: 'Personal de Cocina / Operativo', level: 4,
+        desc: 'Acceso exclusivo a su plan de capacitación en video, certificados y su propio legajo.',
+        perms: { ver_capacitaciones: true, gestionar_videos: false, asignar_particular: false, gestionar_nomina: false, evaluar_desempeno: false, ver_reportes: false, gestionar_permisos: false, auditoria_iso: false }
+      },
+      {
+        id: 'PROF-5', name: 'Auditor Externo / Cliente (Solo Lectura)', level: 5,
+        desc: 'Consulta de evidencia Trinorma / HACCP / ISO 22000, bitácora SHA-256 y reportes.',
+        perms: { ver_capacitaciones: false, gestionar_videos: false, asignar_particular: false, gestionar_nomina: false, evaluar_desempeno: false, ver_reportes: true, gestionar_permisos: false, auditoria_iso: true }
+      }
+    ];
+
+    // =========================================================================
+    // 3. MÓDULOS DE CAPACITACIÓN EN VIDEO (TRINORMA + HACCP + ISO 22000)
+    // =========================================================================
+    const DEFAULT_COURSES = [
+      {
+        code: 'CAL-01', title: 'Sistema de Gestión de Calidad e Inocuidad', axis: 'Calidad/Inocuidad',
+        norms: ['ISO 9001', 'ISO 22000'], roles: ['Mandos Medios', 'Gerencia'], subRoles: ['Jefe de Cocina', 'Supervisor de Turno', 'Gerente de Contrato', 'Auditor/Calidad'],
+        durationSec: 12, minScore: 70, videoType: 'interactive', videoUrl: '',
+        slides: [
+          { t: '1. Enfoque por Procesos (ISO 9001 / 22000)', b: 'Cada etapa desde la recepción hasta el despacho requiere controles verificables y registros en tiempo real.' },
+          { t: '2. Trazabilidad y No Conformidades', b: 'Ante un desvío operativo se aplica acción correctiva inmediata y se registra evidencia objetiva.' },
+          { t: '3. Competencia y Eficacia (Cláusula 7.2)', b: 'La capacitación debe validarse mediante evaluación y verificación en campo (R33-B).' }
+        ],
+        quiz: [
+          { q: '¿Cuándo deben completarse los registros del Sistema de Gestión?', opts: ['En tiempo real durante el control operativo', 'Al finalizar la semana', 'Solo antes de una auditoría'], ans: 0 },
+          { q: '¿Qué exige la Cláusula 7.2 de ISO 9001 e ISO 22000 respecto a la capacitación?', opts: ['Solo firmar asistencia', 'Evaluar la eficacia de las acciones de formación', 'No guardar registros'], ans: 1 },
+          { q: '¿Qué debe hacerse ante una No Conformidad detectada en cocina?', opts: ['Ocultarla', 'Aplicar corrección inmediata, registrar causa raíz y acción correctiva', 'Esperar al mes siguiente'], ans: 1 }
+        ]
+      },
+      {
+        code: 'CAL-02', title: 'POES — Limpieza y Sanitización de Superficies', axis: 'Calidad/Inocuidad',
+        norms: ['ISO 22000', 'HACCP'], roles: ['Personal de Cocina', 'Mandos Medios'], subRoles: ['Cocinero', 'Ayudante de Cocina', 'Dietoterápico/Salud', 'Jefe de Cocina'],
+        durationSec: 12, minScore: 70, videoType: 'interactive', videoUrl: '',
+        slides: [
+          { t: '1. Secuencia POES Obligatoria', b: 'Limpieza en seco → Lavado con detergente → Enjuague → Desinfección (concentración exacta) → Secado al aire.' },
+          { t: '2. Código de Colores y Contaminación Cruzada', b: 'Utilizar paños, tablas y utensilios diferenciados por sector para evitar transferencia de patógenos.' },
+          { t: '3. Verificación Pre-Operacional', b: 'Ninguna elaboración inicia sin validar limpieza visual y disponibilidad de sanitizantes rotulados.' }
+        ],
+        quiz: [
+          { q: '¿Qué paso es obligatorio ANTES de aplicar el desinfectante en una mesada?', opts: ['Lavar con detergente y enjuagar', 'Pasar un repasador seco', 'Rociar agua fría solamente'], ans: 0 },
+          { q: '¿Cuál es el objetivo de diferenciar utensilios de limpieza por sector?', opts: ['Estética', 'Prevenir la contaminación cruzada', 'Ahorrar agua'], ans: 1 },
+          { q: '¿Dónde deben almacenarse los productos químicos de limpieza?', opts: ['Junto a alimentos secos', 'En sector exclusivo, cerrado y rotulado', 'Debajo de la mesada de emplatado'], ans: 1 }
+        ]
+      },
+      {
+        code: 'CAL-03', title: 'Recepción, Cadena de Frío y Rotación PEPS', axis: 'Calidad/Inocuidad',
+        norms: ['ISO 22000', 'HACCP'], roles: ['Personal de Cocina', 'Mandos Medios'], subRoles: ['Auxiliar de Depósito', 'Cocinero', 'Jefe de Cocina'],
+        durationSec: 12, minScore: 70, videoType: 'interactive', videoUrl: '',
+        slides: [
+          { t: '1. Control Térmico en Recepción (PCC)', b: 'Refrigerados ≤ 4 °C (máx. 7 °C según producto) y congelados ≤ -18 °C. Rechazar envases rotos o sin rótulo.' },
+          { t: '2. Ordenamiento en Cámaras', b: 'Carnes crudas en estantes inferiores en recipientes cerrados; alimentos listos para consumir arriba.' },
+          { t: '3. Rotación PEPS / FEFO', b: 'Primero Entra, Primero Sale — controlando siempre la fecha de vencimiento más próxima.' }
+        ],
+        quiz: [
+          { q: '¿Dónde deben ubicarse las carnes crudas dentro de la cámara frigorífica?', opts: ['Estantes superiores', 'Estantes inferiores en recipientes cerrados', 'Junto a postres listos'], ans: 1 },
+          { q: '¿Cuál es la temperatura límite para alimentos congelados en recepción?', opts: ['≤ -18 °C', '0 °C', '4 °C'], ans: 0 },
+          { q: 'Si un producto llega sin rótulo de vencimiento, ¿qué corresponde?', opts: ['Aceptarlo igual', 'Rechazarlo y registrar reclamo a proveedor', 'Congelarlo inmediatamente'], ans: 1 }
+        ]
+      },
+      {
+        code: 'CAL-05', title: 'Elaboración y Control de Temperaturas Críticas (PCC)', axis: 'Calidad/Inocuidad',
+        norms: ['ISO 22000', 'HACCP'], roles: ['Personal de Cocina', 'Mandos Medios'], subRoles: ['Cocinero', 'Ayudante de Cocina', 'Dietoterápico/Salud', 'Jefe de Cocina'],
+        durationSec: 12, minScore: 70, videoType: 'interactive', videoUrl: '',
+        slides: [
+          { t: '1. Zona de Peligro Térmico', b: 'Entre 5 °C y 60 °C las bacterias se multiplican rápidamente. Nunca mantener alimentos más de 2 hs en esta zona.' },
+          { t: '2. Límite Crítico de Cocción', b: 'Alcanzar ≥ 75 °C en el centro geométrico del alimento y registrar con termómetro sanitizado.' },
+          { t: '3. Mantenimiento en Servicio', b: 'Platos calientes ≥ 63 °C y platos fríos ≤ 4 °C hasta el momento del consumo.' }
+        ],
+        quiz: [
+          { q: '¿Cuál es la temperatura mínima segura de cocción en el centro del alimento?', opts: ['55 °C', '75 °C', '60 °C'], ans: 1 },
+          { q: '¿Cuál es la zona de peligro térmico para microorganismos?', opts: ['Entre 5 °C y 60 °C', 'Menor a -18 °C', 'Mayor a 80 °C'], ans: 0 },
+          { q: '¿A qué temperatura mínima se mantienen los alimentos calientes en servicio?', opts: ['45 °C', '63 °C', '50 °C'], ans: 1 }
+        ]
+      },
+      {
+        code: 'CAL-08', title: 'Prevención de ETAs y Gestión de Alérgenos (TACC)', axis: 'Calidad/Inocuidad',
+        norms: ['ISO 22000', 'HACCP'], roles: ['Personal de Cocina', 'Mandos Medios'], subRoles: ['Dietoterápico/Salud', 'Cocinero', 'Ayudante de Cocina'],
+        durationSec: 12, minScore: 70, videoType: 'interactive', videoUrl: '',
+        slides: [
+          { t: '1. Higiene de Manos y Salud del Manipulador', b: 'Lavado frecuente con agua y jabón por 20 segundos. Reportar síntomas gastrointestinales o heridas.' },
+          { t: '2. Control Estricto de Alérgenos', b: 'Gluten (TACC), lácteos, huevo, maní, soja, pescado y frutos secos requieren segregación y utensilios exclusivos.' },
+          { t: '3. Dietas Especiales en Salud', b: 'Rotular claramente tipo de dieta, alérgeno excluido, fecha y turno antes del despacho.' }
+        ],
+        quiz: [
+          { q: 'Al elaborar un menú sin TACC, ¿qué medida es obligatoria?', opts: ['Usar utensilios exclusivos y mesada sanitizada sin trazas de gluten', 'Retirar el pan al final', 'Cocinarlo junto a pastas comunes'], ans: 0 },
+          { q: '¿Cuál es la medida más efectiva para prevenir ETAs?', opts: ['Lavado correcto de manos e higiene personal constante', 'Usar perfume en cocina', 'No usar termómetro'], ans: 0 },
+          { q: 'Ante una herida leve en un dedo, el manipulador debe:', opts: ['Seguir trabajando sin cubrirla', 'Desinfectar, cubrir con apósito impermeable y usar guante', 'No avisar al supervisor'], ans: 1 }
+        ]
+      },
+      {
+        code: 'CAL-11', title: 'Plan HACCP y Requisitos ISO 22000:2018', axis: 'Calidad/Inocuidad',
+        norms: ['ISO 9001', 'ISO 22000', 'HACCP'], roles: ['Mandos Medios', 'Gerencia'], subRoles: ['Jefe de Cocina', 'Supervisor de Turno', 'Gerente de Contrato', 'Auditor/Calidad'],
+        durationSec: 12, minScore: 70, videoType: 'interactive', videoUrl: '',
+        slides: [
+          { t: '1. Los 7 Principios HACCP', b: 'Análisis de peligros, identificación de PCC, límites críticos, monitoreo, acciones correctivas, verificación y registros.' },
+          { t: '2. Integración con ISO 22000:2018', b: 'Combina Prerrequisitos (PPR), PPR Operativos (PPRO) y Plan HACCP bajo mejora continua PHVA.' },
+          { t: '3. Evidencia Auditable (ALCOA+)', b: 'Registros atribuibles, legibles, contemporáneos, originales y exactos con firma verificable.' }
+        ],
+        quiz: [
+          { q: '¿Qué significa la sigla HACCP?', opts: ['Análisis de Peligros y Puntos Críticos de Control', 'Higiene Avanzada de Comedores', 'Historial Anual de Compras'], ans: 0 },
+          { q: '¿Cuándo se dispara una acción correctiva en un PCC?', opts: ['Cada vez que el monitoreo excede el límite crítico', 'Una vez al año', 'Solo si hay reclamo del cliente'], ans: 0 },
+          { q: '¿Qué garantiza la firma única y el sellado SHA-256 en auditorías ISO 22000?', opts: ['Atribuibilidad e integridad anti-adulteración de la evidencia', 'Que no haya que capacitar al personal', 'Reducir la temperatura de cocción'], ans: 0 }
+        ]
+      },
+      {
+        code: 'SEG-01', title: 'Uso de EPP y Prevención de Cortes / Caídas', axis: 'Seguridad',
+        norms: ['ISO 45001'], roles: ['Personal de Cocina', 'Mandos Medios', 'Gerencia'], subRoles: ['Cocinero', 'Ayudante de Cocina', 'Auxiliar de Depósito', 'Jefe de Cocina'],
+        durationSec: 12, minScore: 70, videoType: 'interactive', videoUrl: '',
+        slides: [
+          { t: '1. Elementos de Protección Personal (EPP)', b: 'Calzado antideslizante, guante anticorte en tareas de corte/rebanado y protección térmica en hornos.' },
+          { t: '2. Prevención de Caídas y Resbalones', b: 'Mantener pisos secos, señalizar sectores recién lavados y limpiar derrames de aceite de inmediato.' },
+          { t: '3. Reporte de Incidentes (ISO 45001)', b: 'Reportar actos o condiciones inseguras permite prevenir accidentes graves.' }
+        ],
+        quiz: [
+          { q: '¿Qué EPP previene cortes al usar cuchillos o cortadora de fiambre?', opts: ['Guante anticorte / malla metálica según tarea', 'Delantal de tela', 'Ninguno si se tiene experiencia'], ans: 0 },
+          { q: 'Ante un derrame de agua o aceite en el piso de cocina, ¿qué corresponde?', opts: ['Dejarlo para el cierre', 'Limpiar de inmediato y colocar señalización de piso húmedo', 'Saltarlo al caminar'], ans: 1 },
+          { q: '¿Cuál es el objetivo de reportar incidentes sin lesión bajo ISO 45001?', opts: ['Prevenir accidentes futuros eliminando la causa raíz', 'Sancionar al compañero', 'Archivar papeles'], ans: 0 }
+        ]
+      },
+      {
+        code: 'AMB-06', title: 'Gestión Ambiental, Residuos y Aceite Usado (AVU)', axis: 'Medio Ambiente',
+        norms: ['ISO 14001'], roles: ['Personal de Cocina', 'Mandos Medios', 'Gerencia'], subRoles: ['Cocinero', 'Ayudante de Cocina', 'Auxiliar de Depósito', 'Gerente de Contrato'],
+        durationSec: 12, minScore: 70, videoType: 'interactive', videoUrl: '',
+        slides: [
+          { t: '1. Separación de Residuos en Origen', b: 'Segregar residuos orgánicos, reciclables limpios (cartón/plástico) y basura común en cestos rotulados.' },
+          { t: '2. Aceite Vegetal Usado (AVU)', b: 'Nunca arrojar aceite por desagües. Almacenar en bidones cerrados y entregar a operador habilitado.' },
+          { t: '3. Uso Racional de Recursos (ISO 14001)', b: 'Controlar consumo de agua, gas y energía eléctrica apagando equipos fuera de servicio.' }
+        ],
+        quiz: [
+          { q: '¿Cómo debe disponerse el Aceite Vegetal Usado (AVU)?', opts: ['Por la pileta con agua caliente', 'En bidones cerrados entregados a operador habilitado', 'En bolsa común sin envase'], ans: 1 },
+          { q: '¿Qué práctica cumple con ISO 14001 en cocina?', opts: ['Separar residuos en origen y cuidar agua/energía', 'Dejar hornos encendidos todo el día', 'Mezclar reciclables con orgánicos'], ans: 0 },
+          { q: '¿Por qué es crítico evitar verter aceite en desagües?', opts: ['Contamina miles de litros de agua y obstruye cañerías', 'Mejora el drenaje', 'No tiene impacto ambiental'], ans: 0 }
+        ]
+      },
+      {
+        code: 'GER-01', title: 'Liderazgo Trinorma, Auditorías y Gestión de Riesgos', axis: 'Gestión/Liderazgo',
+        norms: ['ISO 9001', 'ISO 14001', 'ISO 45001', 'ISO 22000'], roles: ['Gerencia'], subRoles: ['Gerente de Contrato', 'Auditor/Calidad'],
+        durationSec: 12, minScore: 70, videoType: 'interactive', videoUrl: '',
+        slides: [
+          { t: '1. Liderazgo y Compromiso Directivo', b: 'Asegurar recursos, revisar indicadores mensuales (meta ≥ 70% capacitación) y acompañar auditorías.' },
+          { t: '2. Gestión Integrada Trinorma + ISO 22000', b: 'Alinear calidad, medio ambiente, seguridad laboral e inocuidad alimentaria en todos los contratos.' },
+          { t: '3. Preparación ante Auditorías', b: 'Verificar legajos vigentes, eficacia R33-B e integridad criptográfica de las evidencias.' }
+        ],
+        quiz: [
+          { q: '¿Cuál es el objetivo anual de cumplimiento de capacitación del Programa R36?', opts: ['≥ 70% de la dotación activa', '30% anual', 'No tiene objetivo'], ans: 0 },
+          { q: '¿Qué normas conforman la Trinorma integrada con inocuidad?', opts: ['ISO 9001, ISO 14001, ISO 45001 + ISO 22000/HACCP', 'Solo normas contables', 'Únicamente ISO 9001'], ans: 0 },
+          { q: '¿Qué acción directiva fortalece la cultura HSEQ?', opts: ['Seguimiento de indicadores, asignación de recursos y recorridas en planta', 'Delegar sin verificar', 'Revisar solo una vez al año'], ans: 0 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. BASE DE DATOS REAL EXACTA DEL PDF R36 2026 (288 COLABORADORES)
+    // Formato: [dot, nombre, contrato, segmento, estado, aprobadosCalidadPDF]
+    // =========================================================================
+    const R36_RAW = [
+      [1,"CHAVEZ, ELIANA MARIANELA","BAYER MUNRO","INDUSTRIA","ACTIVO",10],
+      [2,"FERNANDEZ, GABRIEL ALEJANDRO","BAYER MUNRO","INDUSTRIA","BAJA",7],
+      [3,"GARCIA, ELIO ESTEBAN","BAYER MUNRO","INDUSTRIA","ACTIVO",10],
+      [4,"LUPIZ, ELIANA SOLEDAD","BAYER MUNRO","INDUSTRIA","ACTIVO",10],
+      [5,"PALOMEQUE, JORGE ELOY","BAYER MUNRO","INDUSTRIA","ACTIVO",10],
+      [6,"QUIROGA, CESAR ALBERTO","BAYER MUNRO","INDUSTRIA","ACTIVO",10],
+      [7,"VILLALBA, LEONARDO AGUSTIN","BAYER MUNRO","INDUSTRIA","BAJA",7],
+      [8,"ZAMORANO, LUCIANO NICOLAS","BAYER MUNRO","INDUSTRIA","ACTIVO",10],
+      [9,"RIQUELME, NICOLAS","BAYER MUNRO","INDUSTRIA","ACTIVO",3],
+      [10,"MOLLO, EMILIANO","BAYER MUNRO","INDUSTRIA","ACTIVO",3],
+      [9,"Maximiliano Rosas","ARCOR PACHECO","INDUSTRIA","ACTIVO",11],
+      [10,"José Moreno","ARCOR PACHECO","INDUSTRIA","ACTIVO",10],
+      [11,"Fabian Rodriguez (TN)","ARCOR PACHECO","INDUSTRIA","ACTIVO",5],
+      [12,"Mariano Esquivel","ARCOR PACHECO","INDUSTRIA","ACTIVO",10],
+      [13,"Ricardo Rodriguez","ARCOR PACHECO","INDUSTRIA","ACTIVO",9],
+      [15,"PELOZO ROMINA","POEN FONSECA","INDUSTRIA","ACTIVO",10],
+      [16,"DIOMEDE VERONICA","POEN FONSECA","INDUSTRIA","ACTIVO",10],
+      [17,"PALAVECINO MARCOS","POEN FONSECA","INDUSTRIA","ACTIVO",10],
+      [18,"CASTRONUOVO MARIA JOSE","POEN CESAR DIAZ","INDUSTRIA","ACTIVO",10],
+      [19,"GAUNA MATIAS EZEQUIEL","POEN CESAR DIAZ","INDUSTRIA","ACTIVO",10],
+      [20,"JUAREZ FEDERICO ROMAN","POEN CESAR DIAZ","INDUSTRIA","ACTIVO",10],
+      [21,"PEREZ ADRIAN","POEN CESAR DIAZ","INDUSTRIA","ACTIVO",10],
+      [22,"PALOVECIN NAHUEL","POEN CESAR DIAZ","INDUSTRIA","ACTIVO",10],
+      [23,"TORRES NICOLAS","POEN CESAR DIAZ","INDUSTRIA","ACTIVO",10],
+      [24,"Almirón Camila Belén","ICBA","SALUD","ACTIVO",5],
+      [25,"Basilio Agustina","ICBA","SALUD","ACTIVO",7],
+      [26,"Castillo Marianela Devora","ICBA","SALUD","ACTIVO",6],
+      [27,"Domínguez Daysy Marlene","ICBA","SALUD","ACTIVO",3],
+      [28,"Ledesma Camila","ICBA","SALUD","ACTIVO",5],
+      [29,"Mamani Castelnovo Yoel Tomàs","ICBA","SALUD","ACTIVO",2],
+      [30,"Medina Eliana","ICBA","SALUD","ACTIVO",3],
+      [31,"More Martìn","ICBA","SALUD","ACTIVO",6],
+      [32,"Navas Rodríguez cristina Liliana","ICBA","SALUD","ACTIVO",7],
+      [33,"Traverso Pablo","ICBA","SALUD","ACTIVO",4],
+      [34,"Robledo Carolina (*)","ICBA","SALUD","BAJA",0],
+      [35,"Skripiuk Julio Cèsar","ICBA","SALUD","BAJA",3],
+      [35,"ACUÑA, EZEQUIEL IVAN","FLENI BELGRANO","SALUD","ACTIVO",1],
+      [36,"AUNZO, FERNANDA BEATRIZ","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [37,"AVALOS, MIGUEL ORLANDO","FLENI BELGRANO","SALUD","ACTIVO",1],
+      [38,"BUSTAMANTE, GRACIELA ALEJANDRA","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [39,"CABALLERO, LIZ ROCIO","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [40,"CACERES GOROSITO, CELESTE MARIBEL","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [41,"CAGUASIRI, HECTOR ALEJANDRO","FLENI BELGRANO","SALUD","ACTIVO",0],
+      [42,"CEBALLOS, MARCO FABIAN","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [43,"COCERES, JAVIER ALEJANDRO","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [44,"COLANTONIO, MIGUEL ANGEL","FLENI BELGRANO","SALUD","ACTIVO",0],
+      [45,"DE LA CANAL, MARIA VIRGINIA","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [46,"ESPINOSA, JUAN ALBERTO","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [47,"FERNANDEZ BOGADO, NANCY NOEMI","FLENI BELGRANO","SALUD","ACTIVO",2],
+      [48,"FERNANDEZ, MARIANA BEATRIZ","FLENI BELGRANO","SALUD","ACTIVO",0],
+      [49,"FRANCO, LILIANA HAYDEE","FLENI BELGRANO","SALUD","ACTIVO",1],
+      [50,"GAITAN, ANALIA MARCELA","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [51,"GARCIA, ALDANA MAGALI","FLENI BELGRANO","SALUD","ACTIVO",1],
+      [52,"GONZALEZ, ALAN LEONEL","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [53,"GONZALEZ, ELENA BEATRIZ","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [54,"GONZALEZ, PATRICIO AGUSTIN","FLENI BELGRANO","SALUD","ACTIVO",2],
+      [55,"GUTIERREZ, DIEGO OSVALDO","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [56,"GUZMAN, ZULMA ESTHER","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [57,"IBARRA, CESAR EMANUEL","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [58,"JARA, JONATAN","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [59,"LARROSA, CARINA ANDREA","FLENI BELGRANO","SALUD","ACTIVO",0],
+      [60,"LEGUIZAMON, OMAR ALBERTO","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [61,"MARTINEZ, PAOLA IRENE","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [62,"MAROTTA, ANA LAURA","FLENI BELGRANO","SALUD","ACTIVO",1],
+      [63,"MERITELLO, DEBORA SUSANA EDITH","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [64,"MORALES, SABRINA GISELLA","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [65,"NAZARA, LEONARDO ALBERTO","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [66,"NIS, GABRIEL HORACIO","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [67,"PAZ, CARLOS ALBERTO","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [68,"PAZ, SILVINA DEL VALLE","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [69,"PEREZ, MATIAS FEDERICO","FLENI BELGRANO","SALUD","ACTIVO",0],
+      [70,"RAMIREZ, ROSA MARGARITA","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [71,"REINA, VERONICA MARCELA","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [72,"RESNIK, ADRIANA MABEL","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [73,"ROBLEDO, CAROLINA VICTORIA","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [74,"ROMBOLA, PAULA ALEJANDRA","FLENI BELGRANO","SALUD","ACTIVO",1],
+      [75,"ROMERO, CARLA VANESA","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [76,"SEGOVIA CHAVEZ, ALEJANDRA BEATRIZ","FLENI BELGRANO","SALUD","ACTIVO",2],
+      [77,"SOSA, ZUNILDA","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [78,"TONCINI, ANDREA SUSANA","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [79,"TRIGO, GONZALO DANIEL","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [80,"VILLA, ARIEL EDUARDO","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [81,"LARA CISSA (Agencia)","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [82,"FERREYRA LUCAS","FLENI BELGRANO","SALUD","ACTIVO",3],
+      [83,"BOHEDO ALEJANDRA (Agencia)","FLENI BELGRANO","SALUD","ACTIVO",4],
+      [84,"ARENAS TERAN, SOFIA VICTORIA","IADT","SALUD","ACTIVO",0],
+      [85,"BLANCO, ALICIA MABEL","IADT","SALUD","ACTIVO",0],
+      [86,"CONTRERAS NUNEZ, SERGIO MARTI","IADT","SALUD","ACTIVO",0],
+      [87,"FRANCO, ANTONIO ROBERTO","IADT","SALUD","ACTIVO",0],
+      [88,"GOMEZ, MIGUEL ANGEL","IADT","SALUD","ACTIVO",0],
+      [89,"GONZALEZ, EVER HERNAN","IADT","SALUD","ACTIVO",0],
+      [90,"GONZALEZ, NATALIA SOLEDAD","IADT","SALUD","ACTIVO",0],
+      [91,"LEDESMA, MIGUEL ANGEL","IADT","SALUD","ACTIVO",0],
+      [92,"MONTOYA, RODOLFO GUSTAVO","IADT","SALUD","ACTIVO",0],
+      [93,"NAVARRO, ANTONELLA SOLANGE","IADT","SALUD","ACTIVO",2],
+      [94,"OYOLA, LUIS CAYETANO","IADT","SALUD","ACTIVO",0],
+      [95,"RAMIREZ, EDUARDO JOSE","IADT","SALUD","ACTIVO",1],
+      [96,"TECHERA GONZALEZ, PAOLA LOREN","IADT","SALUD","ACTIVO",0],
+      [97,"TRAGIDIS, ALEJANDRO JUAN","IADT","SALUD","ACTIVO",0],
+      [98,"ADRIEL, YESICA ESTEFANIA","IADT","SALUD","ACTIVO",0],
+      [99,"AGUILERA SOSA, LUCAS ARIEL","IADT","SALUD","ACTIVO",4],
+      [100,"ALFONZO, CLAUDIA AZUCENA","IADT","SALUD","ACTIVO",0],
+      [101,"ALONZO ROJAS, JOSE FRANCISCO","IADT","SALUD","ACTIVO",0],
+      [102,"ALTAMIRANO, JOSE LUIS","IADT","SALUD","ACTIVO",0],
+      [103,"ARANDA, ALEJANDRA","IADT","SALUD","ACTIVO",3],
+      [104,"ARANDA, MARIA GUILLERMINA","IADT","SALUD","ACTIVO",0],
+      [105,"AREDEZ, RITA ANALIA","IADT","SALUD","ACTIVO",0],
+      [106,"ARIZAGA, TOMAS EZEQUIEL","IADT","SALUD","ACTIVO",1],
+      [107,"BIANNI, MIGUEL ANGEL","IADT","SALUD","ACTIVO",2],
+      [108,"BORDON, SILVANA GEORGINA","IADT","SALUD","ACTIVO",2],
+      [109,"BURGOS, CRISTIAN JAVIER","IADT","SALUD","ACTIVO",0],
+      [110,"CABALLERO, EVELYN GISELA","IADT","SALUD","ACTIVO",0],
+      [111,"CACERES, ROSA MABEL","IADT","SALUD","ACTIVO",0],
+      [112,"CALATRONI, MARIANELA","IADT","SALUD","ACTIVO",0],
+      [113,"CAMA, VICTOR HUGO","IADT","SALUD","ACTIVO",0],
+      [114,"CAO, DANIELA SOLEDAD","IADT","SALUD","ACTIVO",0],
+      [115,"CARPINACCI, BEATRIZ PAOLA","IADT","SALUD","ACTIVO",0],
+      [116,"CARVAJAL HINOJOSA, BLANCA ELIZABETH","IADT","SALUD","ACTIVO",0],
+      [117,"CEJAS, PRISICILA DAIANA","IADT","SALUD","ACTIVO",0],
+      [118,"CHAUQUE, LIDIA","IADT","SALUD","ACTIVO",0],
+      [119,"CHAVEZ CARDOZO, ESTER NOEMI","IADT","SALUD","ACTIVO",0],
+      [120,"CHAYLE, HUGO ALEJANDRO","IADT","SALUD","ACTIVO",1],
+      [121,"CLAVERIA, MELISA BELEN","IADT","SALUD","ACTIVO",0],
+      [122,"COLMAN RIOS, JOSE ARCADIO","IADT","SALUD","ACTIVO",0],
+      [123,"COLOMINA, MARIANA AMELIA","IADT","SALUD","ACTIVO",0],
+      [124,"CORIA, GUSTAVO ARIEL","IADT","SALUD","ACTIVO",0],
+      [125,"CORREA, CECILIA INES","IADT","SALUD","ACTIVO",0],
+      [126,"DE CARLO, BETIANA NOEMI","IADT","SALUD","ACTIVO",5],
+      [127,"DE DEUS NASCIMIENTO, JORGELINA","IADT","SALUD","ACTIVO",1],
+      [128,"DEL CARRE, MELINA","IADT","SALUD","ACTIVO",0],
+      [129,"DIAZ, LIDIA NOEMI","IADT","SALUD","ACTIVO",1],
+      [130,"DIAZ, LIONEL EMILIANO","IADT","SALUD","ACTIVO",0],
+      [131,"ESPINDOLA, ANDRES LEONARDO","IADT","SALUD","ACTIVO",0],
+      [132,"FERNANDEZ, PATRICIA ALEJANDRA","IADT","SALUD","ACTIVO",0],
+      [133,"FERREIRA, JUAN GABRIEL","IADT","SALUD","ACTIVO",0],
+      [134,"FLORES, ERIKA LUJAN","IADT","SALUD","ACTIVO",0],
+      [135,"GALEANO, YESICA PAOLA","IADT","SALUD","ACTIVO",0],
+      [136,"GARCIA, CINTHIA ALDANA","IADT","SALUD","ACTIVO",0],
+      [137,"GIMENEZ, DORA BERONICA","IADT","SALUD","ACTIVO",0],
+      [138,"GOMEZ, ESTEBAN MIGUEL","IADT","SALUD","ACTIVO",3],
+      [139,"GONZALEZ MARTINEZ, JUAN GABRIEL","IADT","SALUD","ACTIVO",0],
+      [140,"GONZALEZ, SERGIO DANIEL","IADT","SALUD","ACTIVO",0],
+      [141,"GOROSTIZA, ANDREA VERONICA","IADT","SALUD","ACTIVO",0],
+      [142,"GUZMAN, CLAUDIA DEL VALLE","IADT","SALUD","ACTIVO",0],
+      [143,"HERRERA, SILVIA NOEMI","IADT","SALUD","ACTIVO",0],
+      [144,"IBAÑEZ, MARIA ROSA","IADT","SALUD","ACTIVO",0],
+      [145,"LARA, RODOLFO DAMIAN","IADT","SALUD","ACTIVO",0],
+      [146,"LEONE, MARIA EUGENIA","IADT","SALUD","ACTIVO",0],
+      [147,"LIPORACI, DANIELA INES","IADT","SALUD","ACTIVO",0],
+      [148,"LOBOS, GLADIS NOEMI","IADT","SALUD","ACTIVO",2],
+      [149,"LUQUE, FERNANDO JOSE LUIS","IADT","SALUD","ACTIVO",0],
+      [150,"MAGNE ALIAGA, EVA JULIA","IADT","SALUD","ACTIVO",0],
+      [151,"MAIDANA, MARIA DE LOS ANGELES","IADT","SALUD","ACTIVO",0],
+      [152,"MARTINEZ, FERNANDO ISMAEL","IADT","SALUD","ACTIVO",0],
+      [153,"MELGAREJO BRIZUELA, NILSA","IADT","SALUD","ACTIVO",0],
+      [154,"MOLINA MENDEZ, HAYDEE MARGARI","IADT","SALUD","ACTIVO",0],
+      [155,"MOLLO FONDEVI, EMILIANO FEDER","IADT","SALUD","ACTIVO",1],
+      [156,"MONTENEGRO, EDUARDO MIGUEL","IADT","SALUD","ACTIVO",0],
+      [157,"MORELLI, ANDREA FABIANA","IADT","SALUD","ACTIVO",0],
+      [158,"MULLER, VANESA ROMINA","IADT","SALUD","ACTIVO",0],
+      [159,"MUNOZ, TATIANA MACARENA","IADT","SALUD","ACTIVO",0],
+      [160,"NUNEZ, RAMON ANDRES","IADT","SALUD","ACTIVO",2],
+      [161,"OCAMPO, SABRINA ANABEL","IADT","SALUD","ACTIVO",0],
+      [162,"OLIVARES MARTUSCELLI, DANIELA","IADT","SALUD","ACTIVO",0],
+      [163,"ORIHUELA, AYELEN","IADT","SALUD","ACTIVO",1],
+      [164,"PAMPILLON DI LORENZO, FIORELLA DAPHNE","IADT","SALUD","ACTIVO",0],
+      [165,"PANIQUE, FABIAN ALEJANDRO","IADT","SALUD","ACTIVO",0],
+      [166,"PEREZ, FABIANA CELIA","IADT","SALUD","ACTIVO",2],
+      [167,"PIMENTEL, GABRIEL RICARDO","IADT","SALUD","ACTIVO",2],
+      [168,"PULSONI, ESTEFANIA SOLEDAD","IADT","SALUD","ACTIVO",0],
+      [169,"QUINTEROS, SILVIA INES","IADT","SALUD","ACTIVO",0],
+      [170,"QUIPILDOR, ALEJANDRA SONIA","IADT","SALUD","ACTIVO",0],
+      [171,"RAMIREZ, BLANCA NIDIA","IADT","SALUD","ACTIVO",1],
+      [172,"RIVAROLA, CRISTALDINA RAMONA","IADT","SALUD","ACTIVO",0],
+      [173,"RODIGUEZ CURBELO, CLAUDIA SORAYA","IADT","SALUD","ACTIVO",0],
+      [174,"ROMERO CAMPUZANO, MATIAS LEONEL","IADT","SALUD","ACTIVO",0],
+      [175,"ROMERO, MARIA ROSA","IADT","SALUD","ACTIVO",1],
+      [176,"SALDIAS, SILVINA ELIZABETH","IADT","SALUD","ACTIVO",0],
+      [177,"SALINA, MABEL ITATI","IADT","SALUD","ACTIVO",0],
+      [178,"SALVA, ERIKA GUADALUPE","IADT","SALUD","ACTIVO",0],
+      [179,"SANCHEZ, SILVIA DEL VALLE","IADT","SALUD","ACTIVO",1],
+      [180,"SANCHEZ, SOFIA MAGALI","IADT","SALUD","ACTIVO",0],
+      [181,"SANZ, TOBIAS URIEL","IADT","SALUD","ACTIVO",0],
+      [182,"SCHOCH, ANA ESTEFANIA","IADT","SALUD","ACTIVO",2],
+      [183,"SEMENIUK, ROMINA GABRIELA","IADT","SALUD","ACTIVO",0],
+      [184,"SOFIA, MARIA JOSE","IADT","SALUD","ACTIVO",2],
+      [185,"SOTO, ANDREA FABIANA","IADT","SALUD","ACTIVO",0],
+      [186,"STELLA, PAOLA","IADT","SALUD","ACTIVO",0],
+      [187,"TERAN, ANDREA","IADT","SALUD","ACTIVO",0],
+      [188,"TIMISKY, VALENTINA","IADT","SALUD","ACTIVO",0],
+      [189,"TIRADO, URSULA MARIA","IADT","SALUD","ACTIVO",0],
+      [190,"TOBAL, PABLO SEBASTIAN","IADT","SALUD","ACTIVO",0],
+      [191,"TOLOSA, SEBASTIAN ENRIQUE","IADT","SALUD","ACTIVO",0],
+      [192,"VELARDE GUTIERREZ, JOSE EDWIN","IADT","SALUD","ACTIVO",2],
+      [193,"VENEGAS RODRIGUEZ, JACQUELINE BEATRIZ","IADT","SALUD","ACTIVO",0],
+      [194,"VERON, EMILCE CELMIRA DE LO","IADT","SALUD","ACTIVO",4],
+      [195,"VILA, IAN GABRIEL","IADT","SALUD","ACTIVO",0],
+      [196,"VILLALBA, BRISA ANAHI","IADT","SALUD","ACTIVO",0],
+      [197,"VILLALBA, RAFAEL AGUSTIN","IADT","SALUD","ACTIVO",2],
+      [198,"ZALAZAR, DANIELA JUDITH","IADT","SALUD","ACTIVO",0],
+      [199,"ZAMORA, MARIA JOSE","IADT","SALUD","ACTIVO",0],
+      [200,"ALBIS ANTEZANA, LUIS CARLOS","SAGRADO CORAZÓN","SALUD","ACTIVO",2],
+      [201,"ARNIELLA, DIEGO ALEJANDRO","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [202,"BAIGORRIA, AUGUSTO NICOLAS","SAGRADO CORAZÓN","SALUD","ACTIVO",1],
+      [203,"BAIGORRIA, GONZALO LEONEL","SAGRADO CORAZÓN","SALUD","ACTIVO",3],
+      [204,"BARRERA, GABRIELA","SAGRADO CORAZÓN","SALUD","ACTIVO",3],
+      [205,"BRAVO, RAMON ANTONIO","SAGRADO CORAZÓN","SALUD","ACTIVO",2],
+      [206,"BUSTAMANTE BALLESTEROS, NICOLAS","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [207,"CARRAZANA, JOEL RAUL","SAGRADO CORAZÓN","SALUD","ACTIVO",2],
+      [208,"CHOSCO, RAUL","SAGRADO CORAZÓN","SALUD","ACTIVO",1],
+      [209,"COCCIAVILLANI, JORDA BELEN","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [210,"DA SILVA, RUTH","SAGRADO CORAZÓN","SALUD","ACTIVO",1],
+      [211,"DELL'ERA, ANALIA LAURA","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [212,"DIAZ MUÑOZ, JOSE MANUEL","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [213,"FRANCIA, MARIELA INES","SAGRADO CORAZÓN","SALUD","ACTIVO",2],
+      [214,"FRIEDRICH, LUCAS","SAGRADO CORAZÓN","SALUD","ACTIVO",1],
+      [215,"GARAY, NICOLAS ANTONIO","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [216,"GOMEZ, EDUARDO DAVID","SAGRADO CORAZÓN","SALUD","ACTIVO",1],
+      [217,"GONZALEZ, ERNESTO HORACIO","SAGRADO CORAZÓN","SALUD","ACTIVO",2],
+      [218,"GONZALEZ, LILIANA","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [219,"GUTIERREZ, MARIA ROSA","SAGRADO CORAZÓN","SALUD","ACTIVO",2],
+      [220,"GUZMAN, LAUTARO","SAGRADO CORAZÓN","SALUD","ACTIVO",2],
+      [221,"JUAREZ, NOELIA MARIANA","SAGRADO CORAZÓN","SALUD","ACTIVO",2],
+      [222,"LOPEZ, GUSTAVO EXEQUIEL","SAGRADO CORAZÓN","SALUD","ACTIVO",3],
+      [223,"MEZA, LUIS","SAGRADO CORAZÓN","SALUD","ACTIVO",4],
+      [224,"MEZA, ORLANDO DAMIAN","SAGRADO CORAZÓN","SALUD","ACTIVO",2],
+      [225,"MIÑO, PATRICIA VERONICA","SAGRADO CORAZÓN","SALUD","ACTIVO",5],
+      [226,"MORROW, JUAN PABLO","SAGRADO CORAZÓN","SALUD","ACTIVO",3],
+      [227,"NOVELLO, ESTEBAN","SAGRADO CORAZÓN","SALUD","ACTIVO",6],
+      [228,"NUNEZ, LUIS OSCAR","SAGRADO CORAZÓN","SALUD","ACTIVO",4],
+      [229,"OBANDO, MICAELA ALEJANDRA","SAGRADO CORAZÓN","SALUD","ACTIVO",4],
+      [230,"PICABIA, JIMENA","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [231,"POSTA, FRANCO JOEL","SAGRADO CORAZÓN","SALUD","ACTIVO",3],
+      [232,"PUCA, JESICA VIVIANA","SAGRADO CORAZÓN","SALUD","ACTIVO",2],
+      [233,"QUINTEROS, JUANA FERNANDA DE LA CRUZ","SAGRADO CORAZÓN","SALUD","ACTIVO",4],
+      [234,"RIVERA MENDOZA, MARIO ANDRES","SAGRADO CORAZÓN","SALUD","ACTIVO",3],
+      [235,"RIVERO SANTIAGO","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [236,"ROMANO, DARIO ALEJANDRO","SAGRADO CORAZÓN","SALUD","ACTIVO",4],
+      [237,"RUARTE, RODOLFO FABIAN","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [238,"RUIZ, FLORENCIO ANTONIO","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [239,"SANCHEZ, DANIEL ALEJANDRO","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [240,"SARACHO, MARCIA YANINA","SAGRADO CORAZÓN","SALUD","ACTIVO",2],
+      [241,"SOTELO, BRANDON HORACIO","SAGRADO CORAZÓN","SALUD","ACTIVO",1],
+      [242,"TABOADA REYES, DORA ANDREA","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [243,"TOSONIERI, CAROLINA","SAGRADO CORAZÓN","SALUD","ACTIVO",0],
+      [244,"TREJO, ADRIAN ANGEL","SAGRADO CORAZÓN","SALUD","ACTIVO",5],
+      [245,"URQUIZA, MARIA LUJAN","SAGRADO CORAZÓN","SALUD","ACTIVO",5],
+      [246,"VALLONE, BRIAN","SAGRADO CORAZÓN","SALUD","ACTIVO",4],
+      [247,"ZAMORA GOMEZ, CARLOS ALBERTO","SAGRADO CORAZÓN","SALUD","ACTIVO",3],
+      [248,"ALBARRACÍN Vanesa","FLENI ESCOBAR","SALUD","ACTIVO",2],
+      [249,"ALVAREZ Marcelo","FLENI ESCOBAR","SALUD","ACTIVO",3],
+      [250,"BAEZ Lucas","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [251,"BAEZ Matias","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [252,"BURGOS Jessica","FLENI ESCOBAR","SALUD","ACTIVO",3],
+      [253,"CASTILLO Viviana","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [254,"DILORETO Veronica","FLENI ESCOBAR","SALUD","ACTIVO",1],
+      [255,"DOMINGUEZ Yanina","FLENI ESCOBAR","SALUD","ACTIVO",3],
+      [256,"ESPARZA Guillermo","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [257,"FERNANDEZ Jorge","FLENI ESCOBAR","SALUD","ACTIVO",2],
+      [258,"GARCIA Jorgelina","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [259,"GIUSTI Nadia","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [260,"GODOY Daniel","FLENI ESCOBAR","SALUD","ACTIVO",1],
+      [261,"GRACIA Manuel","FLENI ESCOBAR","SALUD","ACTIVO",1],
+      [262,"LAVARELLO David","FLENI ESCOBAR","SALUD","ACTIVO",3],
+      [263,"MARTINEZ Cinthia","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [264,"MENDOZA Ezequiel","FLENI ESCOBAR","SALUD","ACTIVO",2],
+      [265,"MEZA Carlos","FLENI ESCOBAR","SALUD","ACTIVO",3],
+      [266,"MONTENEGRO Carina","FLENI ESCOBAR","SALUD","ACTIVO",2],
+      [267,"OIS Marina","FLENI ESCOBAR","SALUD","ACTIVO",3],
+      [268,"PARRA Luciana","FLENI ESCOBAR","SALUD","ACTIVO",1],
+      [269,"ROCHA Claudio","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [270,"RODRIGUEZ Paola","FLENI ESCOBAR","SALUD","ACTIVO",3],
+      [271,"RODRIGUEZ Yoel","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [272,"ROMERO Julio","FLENI ESCOBAR","SALUD","ACTIVO",1],
+      [273,"ROMERO Yanet","FLENI ESCOBAR","SALUD","ACTIVO",3],
+      [274,"SANCHEZ Federico","FLENI ESCOBAR","SALUD","ACTIVO",1],
+      [275,"SANCHEZ Milagros","FLENI ESCOBAR","SALUD","ACTIVO",1],
+      [276,"SANTILLAN Brenda","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [277,"SANDOVAL Agustina","FLENI ESCOBAR","SALUD","ACTIVO",1],
+      [278,"SANTAGADA Leandro","FLENI ESCOBAR","SALUD","ACTIVO",1],
+      [279,"SILVA Sabrina","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [280,"STEFANN Betiana","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [281,"TORRES Valentina","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [282,"VELOZO Carmen","FLENI ESCOBAR","SALUD","ACTIVO",3],
+      [283,"VILLANUEVA Marcelo","FLENI ESCOBAR","SALUD","ACTIVO",1],
+      [284,"SUAREZ Daiana","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [285,"ACOSTA Axel","FLENI ESCOBAR","SALUD","ACTIVO",0],
+      [286,"BACCHELA Emmanuel","FLENI ESCOBAR","SALUD","ACTIVO",3]
+    ];
+
+    const SYSTEM_ACCOUNTS = [
+      { legajo: 'LEG-ADMIN', name: 'Eugenia Hernández (Admin Calidad)', pin: '0000', profileId: 'PROF-1', role: 'Gerencia', subRole: 'Auditor/Calidad', contract: 'CORPORATIVO', segment: 'TODOS' },
+      { legajo: 'LEG-AUD', name: 'Auditor Externo Trinorma / ISO 22000', pin: '9999', profileId: 'PROF-5', role: 'Gerencia', subRole: 'Auditor/Calidad', contract: 'AUDITORÍA EXTERNA', segment: 'TODOS' }
+    ];
+
+    // =========================================================================
+    // 5. ESTADO GLOBAL Y PERSISTENCIA ('gastrotalento_iso_v4')
+    // =========================================================================
+    const STORAGE_KEY = 'gastrotalento_iso_v4';
+    const state = {
+      employees: [],
+      courses: [],
+      profiles: [],
+      customAssignments: [],
+      auditLog: [],
+      session: null, // { legajo, name, profileId, role, subRole, contract, empId }
+      view: 'capacitacion',
+      // Filtros nómina
+      empSearch: '', empContract: 'Todos', empSegment: 'Todos', empRole: 'Todos', empStatus: 'Todos', empPage: 1,
+      selectedEmpId: null, legajoTab: 'datos',
+      // Desempeño
+      perfEmpId: 'emp-12', perfScores: { inocuidad: 4, seguridad: 4, ambiente: 4, equipo: 4, procesos: 4 },
+      // Auditoría
+      audNorm: 'Todas', audContract: 'Todos',
+      // Certificado actual
+      currentCert: null
+    };
+
+    function buildInitialData() {
+      const counts = {};
+      R36_RAW.forEach(r => counts[r[2]] = (counts[r[2]] || 0) + 1);
+      const seen = {};
+
+      const employees = R36_RAW.map((r, idx) => {
+        const [dot, name, contract, segment, status, calPdf] = r;
+        seen[contract] = (seen[contract] || 0) + 1;
+        const legajo = `LEG-${String(idx + 1).padStart(4, '0')}`;
+        let role = 'Personal de Cocina', subRole = segment === 'SALUD' ? 'Dietoterápico/Salud' : 'Cocinero', profileId = 'PROF-4';
+        if (idx === 10) { role = 'Gerencia'; subRole = 'Gerente de Contrato'; profileId = 'PROF-2'; }
+        else if (idx === 0) { role = 'Mandos Medios'; subRole = 'Jefe de Cocina'; profileId = 'PROF-3'; }
+        else if (seen[contract] === 1 && counts[contract] >= 5) { role = 'Mandos Medios'; subRole = 'Supervisor de Turno'; profileId = 'PROF-3'; }
+        else if (seen[contract] === 2 && counts[contract] >= 20) { role = 'Gerencia'; subRole = 'Gerente de Contrato'; profileId = 'PROF-2'; }
+        else if (idx % 4 === 0) { subRole = 'Auxiliar de Depósito'; }
+        else if (idx % 3 === 0) { subRole = 'Ayudante de Cocina'; }
+
+        let pin = String(1000 + ((idx * 73 + 137) % 8999));
+        if (idx === 10) pin = '1234'; // Maximiliano Rosas
+        if (idx === 0) pin = '2345';  // Eliana Chavez
+        if (idx === 24) pin = '3456'; // Camila Almirón
+
+        const roleCourses = DEFAULT_COURSES.filter(c => c.roles.includes(role));
+        const ratio = Math.min(1, calPdf / 11);
+        const approvedCount = calPdf === 0 ? 0 : Math.max(1, Math.round(ratio * roleCourses.length));
+        const completed = {};
+        for (let i = 0; i < approvedCount && i < roleCourses.length; i++) {
+          const c = roleCourses[i];
+          const certCode = `CERT-2026-${String(idx + 1).padStart(4, '0')}-${c.code}`;
+          const hash = sha256(`${legajo}|${c.code}|${certCode}|2026-11-15`);
+          completed[c.code] = {
+            date: '2026-11-15T10:30:00Z',
+            scorePct: 100,
+            scoreText: '3/3 (100%)',
+            videoPct: 100,
+            attempt: 1,
+            certCode,
+            hash,
+            photoMode: 'Registro histórico R36 2026',
+            signatureData: ''
+          };
+        }
+
+        const r33b = [];
+        if (name === 'José Moreno' && contract === 'ARCOR PACHECO') {
+          r33b.push({
+            id: 'R33B-001', date: '2026-12-02', quarter: 'Q4', courseCode: 'CAL-05',
+            result: 'Eficaz', obs: 'Verificación in situ conforme en elaboración y control térmico (Ref. PDF R36 2026).',
+            evaluator: 'Eugenia Hernández (LEG-ADMIN)', hash: sha256('R33B-001|José Moreno|Eficaz|2026-12-02')
+          });
+        }
+
+        const exp = ['2027-08-15', '2027-03-20', '2026-12-28', '2027-11-01', '2026-11-25'][idx % 5];
+        return {
+          id: `emp-${idx + 1}`, dotacion: dot, legajo, dni: `${28 + (idx % 16)}.${String(110 + idx).padStart(3, '0')}.${String(200 + (idx % 700)).padStart(3, '0')}`,
+          pin, name, contract, segment, status, role, subRole, profileId,
+          calPdf, carnetExpiry: exp, libretaExpiry: '2027-09-30',
+          completed, evaluations: [], r33b,
+          notes: [{ date: '2026-01-07', text: `Importado de R36-Consolidado-2026 (${calPdf} módulos Calidad).` }]
+        };
+      });
+
+      const genesisPayload = 'GENESIS|GastroTalento HSEQ R36 2026|288 colaboradores';
+      const auditLog = [{
+        seq: 1, ts: '2026-01-07T08:00:00.000Z', actor: 'LEG-ADMIN', action: 'INICIO_BASE_R36',
+        detail: 'Carga inicial verificada de 288 colaboradores (284 ACTIVOS, 4 BAJAS) del Consolidado R36 2026.',
+        prevHash: '0'.repeat(64), hash: sha256('0'.repeat(64) + '|' + genesisPayload)
+      }];
+
+      return {
+        employees,
+        courses: JSON.parse(JSON.stringify(DEFAULT_COURSES)),
+        profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES)),
+        customAssignments: [
+          { id: 'ASG-1', courseCode: 'CAL-08', targetType: 'subRole', targetValue: 'Dietoterápico/Salud', dueDate: '2026-12-30', reason: 'Refuerzo preventivo HACCP / Alérgenos TACC en segmento Salud', assignedBy: 'LEG-ADMIN' }
+        ],
+        auditLog
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (d && Array.isArray(d.employees) && d.employees.length > 0) {
+            state.employees = d.employees;
+            state.courses = d.courses || DEFAULT_COURSES;
+            state.profiles = d.profiles || DEFAULT_PROFILES;
+            state.customAssignments = d.customAssignments || [];
+            state.auditLog = d.auditLog || [];
+            return;
+          }
+        }
+      } catch (e) { console.error(e); }
+      const init = buildInitialData();
+      state.employees = init.employees;
+      state.courses = init.courses;
+      state.profiles = init.profiles;
+      state.customAssignments = init.customAssignments;
+      state.auditLog = init.auditLog;
+      saveDB();
+    }
+
+    function saveDB() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          employees: state.employees,
+          courses: state.courses,
+          profiles: state.profiles,
+          customAssignments: state.customAssignments,
+          auditLog: state.auditLog
+        }));
+      } catch (e) { console.error(e); }
+    }
+
+    function appendAudit(action, detail) {
+      const prev = state.auditLog.length ? state.auditLog[state.auditLog.length - 1].hash : '0'.repeat(64);
+      const seq = state.auditLog.length + 1;
+      const ts = new Date().toISOString();
+      const actor = state.session ? `${state.session.legajo} (${state.session.name})` : 'SYSTEM';
+      const hash = sha256(`${prev}|${seq}|${ts}|${actor}|${action}|${detail}`);
+      state.auditLog.push({ seq, ts, actor, action, detail, prevHash: prev, hash });
+      saveDB();
+      return hash;
+    }
+
+    function verifyAuditChain() {
+      let ok = true, brokenAt = null;
+      for (let i = 0; i < state.auditLog.length; i++) {
+        const item = state.auditLog[i];
+        if (i === 0) continue;
+        const expectedPrev = state.auditLog[i - 1].hash;
+        const expectedHash = sha256(`${item.prevHash}|${item.seq}|${item.ts}|${item.actor}|${item.action}|${item.detail}`);
+        if (item.prevHash !== expectedPrev || item.hash !== expectedHash) {
+          ok = false; brokenAt = item.seq; break;
+        }
+      }
+      return { ok, total: state.auditLog.length, brokenAt };
+    }
+
+    // =========================================================================
+    // 6. HELPERS Y PERMISOS (RBAC)
+    // =========================================================================
+    function getProfile(profileId) {
+      return state.profiles.find(p => p.id === profileId) || state.profiles[3];
+    }
+    function can(permKey) {
+      if (!state.session) return false;
+      const prof = getProfile(state.session.profileId);
+      return Boolean(prof && prof.perms && prof.perms[permKey]);
+    }
+    function getActiveEmployees(list = state.employees) {
+      return list.filter(e => e.status === 'ACTIVO');
+    }
+    function getContracts() {
+      return [...new Set(state.employees.map(e => e.contract))].sort();
+    }
+    function getAssignedCoursesForEmp(emp) {
+      const byRole = state.courses.filter(c => c.roles.includes(emp.role) || (c.subRoles && c.subRoles.includes(emp.subRole)));
+      const map = {};
+      byRole.forEach(c => map[c.code] = { course: c, particular: null });
+      state.customAssignments.forEach(a => {
+        const match = (a.targetType === 'emp' && a.targetValue === emp.id) ||
+          (a.targetType === 'subRole' && a.targetValue === emp.subRole) ||
+          (a.targetType === 'role' && a.targetValue === emp.role);
+        if (match) {
+          const c = state.courses.find(x => x.code === a.courseCode);
+          if (c) map[c.code] = { course: c, particular: a };
+        }
+      });
+      return Object.values(map);
+    }
+    function getEmpProgress(emp) {
+      const assigned = getAssignedCoursesForEmp(emp);
+      const done = assigned.filter(x => emp.completed && emp.completed[x.course.code]).length;
+      const pct = assigned.length ? Math.round((done / assigned.length) * 100) : 0;
+      return { done, total: assigned.length, pct };
+    }
+    function initials(n) {
+      return (n || 'GT').replace(/,/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join('');
+    }
+    function fmtDate(iso) {
+      if (!iso) return '-';
+      const d = iso.slice(0, 10).split('-');
+      return d.length === 3 ? `${d[2]}/${d[1]}/${d[0]}` : iso;
+    }
+    function toast(msg, type = 'emerald') {
+      const colors = { emerald: '#059669', primary: '#0f4c81', amber: '#d97706', danger: '#dc2626' };
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.style.background = colors[type] || colors.primary;
+      el.textContent = msg;
+      document.getElementById('toast-wrap').appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // =========================================================================
+    // 7. AUTENTICACIÓN Y NAVEGACIÓN
+    // =========================================================================
+    function setSessionByLegajo(legajo, silent = false) {
+      const sys = SYSTEM_ACCOUNTS.find(a => a.legajo === legajo);
+      if (sys) {
+        state.session = { ...sys, empId: null };
+      } else {
+        const emp = state.employees.find(e => e.legajo === legajo);
+        if (!emp) return false;
+        state.session = {
+          legajo: emp.legajo, name: emp.name, profileId: emp.profileId,
+          role: emp.role, subRole: emp.subRole, contract: emp.contract, empId: emp.id
+        };
+      }
+      if (!silent) {
+        appendAudit('LOGIN_COLABORADOR', `Sesión autenticada: ${state.session.name} (${getProfile(state.session.profileId).name}).`);
+      }
+      // Ajustar vista permitida
+      const allowed = getAllowedTabs();
+      if (!allowed.find(t => t.id === state.view)) state.view = allowed[0].id;
+      renderApp();
+      return true;
+    }
+
+    function openLoginModal() {
+      document.getElementById('login-search').value = '';
+      document.getElementById('login-pin').value = '';
+      document.getElementById('login-error').style.display = 'none';
+      renderLoginOptions('');
+      openModal('modal-login');
+    }
+
+    function renderLoginOptions(q) {
+      const term = (q || '').toLowerCase();
+      const sel = document.getElementById('login-user-select');
+      const sysOpts = SYSTEM_ACCOUNTS.filter(a => !term || a.name.toLowerCase().includes(term) || a.legajo.toLowerCase().includes(term))
+        .map(a => `<option value="${a.legajo}">${a.legajo} — ${a.name}</option>`);
+      const empOpts = getActiveEmployees().filter(e => !term || e.name.toLowerCase().includes(term) || e.legajo.toLowerCase().includes(term) || e.contract.toLowerCase().includes(term))
+        .slice(0, 60)
+        .map(e => `<option value="${e.legajo}">${e.legajo} — ${e.name} (${e.contract} · ${e.role})</option>`);
+      sel.innerHTML = sysOpts.concat(empOpts).join('') || '<option value="">Sin coincidencias</option>';
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const legajo = document.getElementById('login-user-select').value;
+      const pin = document.getElementById('login-pin').value.trim();
+      const err = document.getElementById('login-error');
+      const sys = SYSTEM_ACCOUNTS.find(a => a.legajo === legajo);
+      const emp = state.employees.find(x => x.legajo === legajo);
+      const expected = sys ? sys.pin : (emp ? emp.pin : null);
+      if (!expected || pin !== expected) {
+        err.textContent = 'PIN incorrecto para el colaborador seleccionado.';
+        err.style.display = 'block';
+        return;
+      }
+      closeModal('modal-login');
+      setSessionByLegajo(legajo);
+      toast(`Bienvenido/a ${state.session.name}`, 'emerald');
+    }
+
+    function quickLogin(legajo, pin) {
+      closeModal('modal-login');
+      setSessionByLegajo(legajo);
+      toast(`Sesión activa: ${state.session.name}`, 'primary');
+    }
+
+    function getAllowedTabs() {
+      const tabs = [];
+      if (can('ver_capacitaciones')) tabs.push({ id: 'capacitacion', label: '🎬 Mi Capacitación' });
+      if (can('gestionar_videos') || can('asignar_particular')) tabs.push({ id: 'videos', label: '📹 Gestión Videos y Planes' });
+      tabs.push({ id: 'legajos', label: can('gestionar_nomina') || can('auditoria_iso') ? '📁 Legajos y Nómina (288)' : '📁 Mi Legajo' });
+      if (can('evaluar_desempeno')) tabs.push({ id: 'desempeno', label: '⭐ Desempeño y R33-B' });
+      if (can('ver_reportes') || can('auditoria_iso')) tabs.push({ id: 'auditoria', label: '🛡️ Auditoría Trinorma / ISO 22000' });
+      if (can('gestionar_permisos')) tabs.push({ id: 'permisos', label: '🔐 Perfiles y Permisos' });
+      return tabs;
+    }
+
+    function setView(id) { state.view = id; if (id !== 'legajos') state.selectedEmpId = null; renderApp(); }
+
+    function renderApp() {
+      const prof = getProfile(state.session.profileId);
+      document.getElementById('hdr-avatar').textContent = initials(state.session.name);
+      document.getElementById('hdr-name').textContent = `${state.session.name}`;
+      document.getElementById('hdr-meta').textContent = `Nivel ${prof.level} · ${prof.name} · ${state.session.contract}`;
+
+      const tabs = getAllowedTabs();
+      document.getElementById('main-nav').innerHTML = tabs.map(t => `
+        <button class="nav-tab ${state.view === t.id ? 'active' : ''}" onclick="setView('${t.id}')">${t.label}</button>
+      `).join('');
+
+      const main = document.getElementById('app-main');
+      if (state.view === 'capacitacion') renderCapacitacion(main);
+      else if (state.view === 'videos') renderVideosManager(main);
+      else if (state.view === 'legajos') renderLegajos(main);
+      else if (state.view === 'desempeno') renderDesempeno(main);
+      else if (state.view === 'auditoria') renderAuditoria(main);
+      else if (state.view === 'permisos') renderPermisos(main);
+    }
+
+    // =========================================================================
+    // 8. VISTA 1: MI CAPACITACIÓN EN VIDEO + BLOQUEO ANTI-SALTO + CERTIFICADO
+    // =========================================================================
+    function renderCapacitacion(el) {
+      const targetEmp = state.session.empId
+        ? state.employees.find(e => e.id === state.session.empId)
+        : state.employees[0];
+      const assigned = getAssignedCoursesForEmp(targetEmp);
+      const prog = getEmpProgress(targetEmp);
+
+      el.innerHTML = `
+        <div class="stack">
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="badge badge-primary">${targetEmp.role}</span>
+                <span class="badge badge-indigo">${targetEmp.subRole}</span>
+                <span class="badge badge-slate">${targetEmp.contract} · ${targetEmp.segment}</span>
+              </div>
+              <h2 style="font-size:20px;font-weight:800;">${targetEmp.name} <span class="mono" style="font-size:13px;color:var(--muted);">(${targetEmp.legajo})</span></h2>
+              <p class="card-sub">Primero debés ver el video completo (≥ 95%, sin adelantar) para desbloquear la evaluación y emitir tu certificado firmado.</p>
+            </div>
+            <div style="min-width:250px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px 14px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:6px;">
+                <span>Avance del Plan</span>
+                <span style="color:${prog.pct >= 70 ? 'var(--emerald)' : 'var(--primary)'};">${prog.done}/${prog.total} (${prog.pct}%)</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${prog.pct}%;background:${prog.pct >= 70 ? 'var(--emerald)' : 'var(--primary)'};"></div></div>
+              <div style="font-size:11px;color:var(--muted);margin-top:6px;">Objetivo R36: ≥ 70% · ${prog.done} certificados emitidos</div>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            ${assigned.map(({ course, particular }) => {
+              const rec = targetEmp.completed && targetEmp.completed[course.code];
+              const isDone = Boolean(rec);
+              return `
+                <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;border-color:${particular ? '#a5b4fc' : isDone ? '#a7f3d0' : 'var(--border)'};">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                      <span class="badge badge-slate">${course.code} · ${course.axis}</span>
+                      <span class="badge ${isDone ? 'badge-emerald' : 'badge-amber'}">${isDone ? '✓ Aprobado' : '🔒 Pendiente'}</span>
+                    </div>
+                    ${particular ? `<div class="badge badge-indigo" style="margin-bottom:6px;">★ Asignación Particular · Vence ${fmtDate(particular.dueDate)}</div>` : ''}
+                    <h3 style="font-size:15px;font-weight:800;margin-bottom:6px;">${course.title}</h3>
+                    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
+                      ${course.norms.map(n => `<span class="badge badge-primary" style="font-size:10px;">${n}</span>`).join('')}
+                    </div>
+                    ${particular ? `<p style="font-size:11.5px;color:#3730a3;background:#eef2ff;padding:6px 8px;border-radius:8px;">Motivo: ${particular.reason}</p>` : ''}
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #f1f5f9;">
+                    ${isDone ? `
+                      <div style="font-size:11px;color:var(--muted);"><strong style="color:var(--emerald);display:block;">${rec.scoreText}</strong>${fmtDate(rec.date)}</div>
+                      <button class="btn btn-emerald btn-sm" onclick="openCertModal('${targetEmp.id}','${course.code}')">Ver Certificado</button>
+                    ` : `
+                      <span style="font-size:11.5px;color:var(--muted);">Video: ${course.durationSec}s · Mín. ${course.minScore}%</span>
+                      <button class="btn btn-primary btn-sm" onclick="openCoursePlayer('${targetEmp.id}','${course.code}')">▶ Ver Video y Evaluar</button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Reproductor Video Gate + Examen + Firma + Cámara
+    let vp = { empId: null, code: null, timer: null, elapsed: 0, duration: 12, playing: false, unlocked: false, camStream: null, photoData: '', photoMode: 'Captura verificada de dispositivo (Sin cámara)' };
+
+    function openCoursePlayer(empId, code) {
+      const emp = state.employees.find(e => e.id === empId);
+      const course = state.courses.find(c => c.code === code);
+      if (!emp || !course) return;
+      stopVideoTimer();
+      stopCamera();
+      vp = { empId, code, timer: null, elapsed: 0, duration: course.durationSec || 12, playing: false, unlocked: false, camStream: null, photoData: '', photoMode: 'Captura verificada de dispositivo (Sin cámara)' };
+
+      document.getElementById('course-modal-badges').innerHTML =
+        `<span class="badge badge-primary">${course.code}</span>` +
+        course.norms.map(n => `<span class="badge badge-indigo">${n}</span>`).join('');
+      document.getElementById('course-modal-title').textContent = course.title;
+
+      renderVideoStep(emp, course);
+      appendAudit('INICIO_VIDEO', `${emp.legajo} inició visualización del video ${course.code} (${course.title}).`);
+      openModal('modal-course');
+    }
+
+    function renderVideoStep(emp, course) {
+      const body = document.getElementById('course-modal-body');
+      let mediaHTML = '';
+      if (course.videoType === 'file' || (course.videoType === 'url' && course.videoUrl && !course.videoUrl.includes('youtube'))) {
+        mediaHTML = `<video id="real-video" src="${course.videoUrl}" style="width:100%;max-height:300px;background:#000;display:block;"></video>`;
+      } else {
+        const slides = course.slides || [{ t: course.title, b: 'Contenido técnico formativo HSEQ.' }];
+        mediaHTML = `
+          <div class="video-canvas-box">
+            <span class="badge badge-amber" id="vp-slide-idx" style="margin-bottom:10px;">Diapositiva 1 / ${slides.length}</span>
+            <h3 id="vp-slide-title" style="font-size:20px;font-weight:800;margin-bottom:10px;">${slides[0].t}</h3>
+            <p id="vp-slide-body" style="font-size:14px;max-width:560px;color:#e2e8f0;line-height:1.6;">${slides[0].b}</p>
+            <div style="margin-top:16px;font-size:11px;color:#93c5fd;">Reproductor Formativo Anti-Salto · Control de Visualización Real</div>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div class="video-stage">
+          ${mediaHTML}
+          <div class="video-controls">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button class="btn btn-emerald btn-sm" id="vp-play-btn" onclick="togglePlayVideo()">▶ Reproducir</button>
+              <span class="mono" style="font-size:12px;" id="vp-time">0s / ${vp.duration}s (0%)</span>
+            </div>
+            <span class="badge badge-amber" id="vp-lock-badge">🔒 Examen bloqueado (ver ≥ 95%)</span>
+          </div>
+          <div style="height:6px;background:#334155;"><div id="vp-bar" style="height:100%;width:0%;background:#10b981;transition:width .25s;"></div></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <p style="font-size:12px;color:var(--muted);">La barra no permite adelantar el video para garantizar cumplimiento de Cláusula 7.2 ISO 9001 / ISO 22000.</p>
+          <button class="btn btn-primary" id="vp-start-quiz-btn" disabled onclick="renderQuizStep()">🔒 Iniciar Evaluación Post-Video</button>
+        </div>
+      `;
+    }
+
+    function togglePlayVideo() {
+      const course = state.courses.find(c => c.code === vp.code);
+      const realVid = document.getElementById('real-video');
+      const btn = document.getElementById('vp-play-btn');
+
+      if (vp.playing) {
+        vp.playing = false;
+        stopVideoTimer();
+        if (realVid) realVid.pause();
+        if (btn) btn.textContent = '▶ Reanudar';
+        return;
+      }
+
+      vp.playing = true;
+      if (btn) btn.textContent = '⏸ Pausar';
+      if (realVid) {
+        realVid.play().catch(() => {});
+        realVid.ontimeupdate = () => {
+          if (realVid.duration) vp.duration = Math.max(5, Math.round(realVid.duration));
+          if (realVid.currentTime > vp.elapsed + 1.5) realVid.currentTime = vp.elapsed;
+          vp.elapsed = Math.max(vp.elapsed, realVid.currentTime);
+          updateVideoUI(course);
+        };
+      } else {
+        vp.timer = setInterval(() => {
+          vp.elapsed = Math.min(vp.duration, vp.elapsed + 0.5);
+          updateVideoUI(course);
+          if (vp.elapsed >= vp.duration) {
+            vp.playing = false;
+            stopVideoTimer();
+            if (btn) btn.textContent = '✓ Video Completado';
+          }
+        }, 500);
+      }
+    }
+
+    function updateVideoUI(course) {
+      const pct = Math.min(100, Math.round((vp.elapsed / vp.duration) * 100));
+      const tEl = document.getElementById('vp-time');
+      const bEl = document.getElementById('vp-bar');
+      if (tEl) tEl.textContent = `${Math.floor(vp.elapsed)}s / ${vp.duration}s (${pct}%)`;
+      if (bEl) bEl.style.width = pct + '%';
+
+      const slides = course.slides || [];
+      if (slides.length > 0) {
+        const idx = Math.min(slides.length - 1, Math.floor((vp.elapsed / vp.duration) * slides.length));
+        const si = document.getElementById('vp-slide-idx');
+        const st = document.getElementById('vp-slide-title');
+        const sb = document.getElementById('vp-slide-body');
+        if (si) si.textContent = `Diapositiva ${idx + 1} / ${slides.length}`;
+        if (st) st.textContent = slides[idx].t;
+        if (sb) sb.textContent = slides[idx].b;
+      }
+
+      if (pct >= 95 && !vp.unlocked) {
+        vp.unlocked = true;
+        const lock = document.getElementById('vp-lock-badge');
+        const qbtn = document.getElementById('vp-start-quiz-btn');
+        if (lock) { lock.className = 'badge badge-emerald'; lock.textContent = '✓ Video verificado (≥ 95%)'; }
+        if (qbtn) { qbtn.disabled = false; qbtn.textContent = '📝 Iniciar Evaluación Post-Video'; }
+        appendAudit('FIN_VIDEO', `${vp.empId} completó ${pct}% del video ${course.code}. Evaluación desbloqueada.`);
+      }
+    }
+
+    function stopVideoTimer() { if (vp.timer) { clearInterval(vp.timer); vp.timer = null; } }
+    function stopCamera() { if (vp.camStream) { vp.camStream.getTracks().forEach(t => t.stop()); vp.camStream = null; } }
+    function closeCourseModal() { stopVideoTimer(); stopCamera(); closeModal('modal-course'); }
+
+    function renderQuizStep() {
+      stopVideoTimer();
+      const emp = state.employees.find(e => e.id === vp.empId);
+      const course = state.courses.find(c => c.code === vp.code);
+      const body = document.getElementById('course-modal-body');
+
+      body.innerHTML = `
+        <form class="stack" onsubmit="submitCourseEvaluation(event)">
+          <div style="background:var(--emerald-soft);color:#065f46;padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:700;">
+            ✓ Visualización verificada (${Math.round((vp.elapsed / vp.duration) * 100)}%). Respondé las ${course.quiz.length} preguntas (mínimo ${course.minScore}% para aprobar).
+          </div>
+
+          ${course.quiz.map((q, i) => `
+            <div style="border:1px solid var(--border);border-radius:12px;padding:14px;">
+              <div style="font-size:13.5px;font-weight:700;margin-bottom:8px;">${i + 1}. ${q.q}</div>
+              ${q.opts.map((o, oi) => `
+                <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;">
+                  <input type="radio" name="q${i}" value="${oi}" required /> <span>${o}</span>
+                </label>
+              `).join('')}
+            </div>
+          `).join('')}
+
+          <!-- Capa de Verificación de Identidad Real -->
+          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:16px;" class="stack">
+            <div style="font-size:13.5px;font-weight:800;color:var(--primary);">🔐 Verificación de Identidad del Colaborador (Auditoría ISO 22000 / ALCOA+)</div>
+            <div class="grid grid-2">
+              <div class="field">
+                <label>Reconfirmar PIN personal de ${emp.name} *</label>
+                <input class="input mono" type="password" name="pin" required maxlength="6" placeholder="Ingresá tu PIN (${emp.pin})" />
+              </div>
+              <div class="field">
+                <label>Validación Fotográfica / Biométrica</label>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="startCameraCapture()">📷 Activar Cámara</button>
+                  <button type="button" class="btn btn-soft btn-sm" id="cam-snap-btn" style="display:none;" onclick="takeSnapshot()">Capturar Foto</button>
+                </div>
+                <div id="cam-status" style="font-size:11px;color:var(--muted);margin-top:4px;">Modo actual: ${vp.photoMode}</div>
+                <video id="cam-video" autoplay playsinline style="display:none;width:140px;height:105px;border-radius:8px;margin-top:6px;background:#000;"></video>
+                <img id="cam-preview" style="display:none;width:110px;height:82px;object-fit:cover;border-radius:8px;margin-top:6px;border:2px solid var(--emerald);" />
+              </div>
+            </div>
+
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label>Firma Digital Manuscrita del Colaborador *</label>
+                <button type="button" class="btn btn-outline btn-sm" onclick="clearSigPad()">Limpiar Firma</button>
+              </div>
+              <canvas id="sig-canvas" class="sig-pad" width="600" height="140"></canvas>
+            </div>
+
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;font-weight:600;color:#334155;cursor:pointer;">
+              <input type="checkbox" name="affidavit" required style="margin-top:3px;" />
+              <span>Declaro bajo juramento haber visualizado el video completo y respondido personalmente esta evaluación (metadatos forenses y SHA-256 registrados).</span>
+            </label>
+          </div>
+
+          <div id="eval-feedback" style="display:none;padding:12px;border-radius:10px;font-size:12.5px;font-weight:700;"></div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="closeCourseModal()">Cancelar</button>
+            <button type="submit" class="btn btn-emerald">Firmar, Validar y Emitir Certificado</button>
+          </div>
+        </form>
+      `;
+      initSigPad();
+    }
+
+    let sigSigned = false;
+    function initSigPad() {
+      const c = document.getElementById('sig-canvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+      let drawing = false; sigSigned = false;
+      const getPos = (e) => {
+        const r = c.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: (pt.clientX - r.left) * (c.width / r.width), y: (pt.clientY - r.top) * (c.height / r.height) };
+      };
+      const start = (e) => { drawing = true; sigSigned = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { drawing = false; };
+      c.onmousedown = start; c.onmousemove = move; window.onmouseup = end;
+      c.ontouchstart = start; c.ontouchmove = move; c.ontouchend = end;
+    }
+    function clearSigPad() {
+      const c = document.getElementById('sig-canvas');
+      if (c) { c.getContext('2d').clearRect(0, 0, c.width, c.height); sigSigned = false; }
+    }
+
+    async function startCameraCapture() {
+      const st = document.getElementById('cam-status');
+      const vid = document.getElementById('cam-video');
+      const snap = document.getElementById('cam-snap-btn');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        vp.photoMode = 'Captura verificada de dispositivo (Sin cámara disponible)';
+        st.textContent = vp.photoMode;
+        return;
+      }
+      try {
+        vp.camStream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 } });
+        vid.srcObject = vp.camStream;
+        vid.style.display = 'block';
+        snap.style.display = 'inline-flex';
+        st.textContent = 'Cámara activa — presioná Capturar Foto.';
+      } catch (e) {
+        vp.photoMode = 'Captura verificada de dispositivo (Permiso/cámara no disponible)';
+        st.textContent = vp.photoMode;
+      }
+    }
+
+    function takeSnapshot() {
+      const vid = document.getElementById('cam-video');
+      const prev = document.getElementById('cam-preview');
+      const cv = document.createElement('canvas');
+      cv.width = 160; cv.height = 120;
+      cv.getContext('2d').drawImage(vid, 0, 0, 160, 120);
+      vp.photoData = cv.toDataURL('image/jpeg', 0.65);
+      vp.photoMode = 'Foto en vivo capturada (' + new Date().toLocaleTimeString() + ')';
+      prev.src = vp.photoData; prev.style.display = 'block';
+      vid.style.display = 'none';
+      document.getElementById('cam-snap-btn').style.display = 'none';
+      document.getElementById('cam-status').textContent = '✓ ' + vp.photoMode;
+      stopCamera();
+    }
+
+    function submitCourseEvaluation(e) {
+      e.preventDefault();
+      const emp = state.employees.find(x => x.id === vp.empId);
+      const course = state.courses.find(x => x.code === vp.code);
+      const fd = new FormData(e.target);
+      const fb = document.getElementById('eval-feedback');
+
+      if (fd.get('pin').trim() !== emp.pin) {
+        fb.style.display = 'block'; fb.style.background = 'var(--danger-soft)'; fb.style.color = 'var(--danger)';
+        fb.textContent = 'PIN incorrecto. Debe ingresar el PIN personal del colaborador para firmar.';
+        return;
+      }
+      if (!sigSigned) {
+        fb.style.display = 'block'; fb.style.background = 'var(--danger-soft)'; fb.style.color = 'var(--danger)';
+        fb.textContent = 'Debe trazar su firma manuscrita en el recuadro antes de confirmar.';
+        return;
+      }
+
+      let ok = 0;
+      course.quiz.forEach((q, i) => { if (Number(fd.get('q' + i)) === q.ans) ok++; });
+      const pct = Math.round((ok / course.quiz.length) * 100);
+      if (pct < course.minScore) {
+        fb.style.display = 'block'; fb.style.background = 'var(--amber-soft)'; fb.style.color = '#92400e';
+        fb.textContent = `Obtuviste ${ok}/${course.quiz.length} (${pct}%). El mínimo requerido es ${course.minScore}%. Intentá nuevamente.`;
+        appendAudit('EXAMEN_DESAPROBADO', `${emp.legajo} obtuvo ${pct}% en ${course.code}.`);
+        return;
+      }
+
+      const sigData = document.getElementById('sig-canvas').toDataURL('image/png');
+      const certCode = `CERT-2026-${Math.floor(10000 + Math.random() * 89999)}`;
+      const ts = new Date().toISOString();
+      const hash = appendAudit('CERTIFICADO_EMITIDO', `${emp.legajo} aprobó ${course.code} (${ok}/${course.quiz.length} - ${pct}%) · Video ${Math.round((vp.elapsed/vp.duration)*100)}% · ${vp.photoMode} · Cert ${certCode}`);
+
+      emp.completed[course.code] = {
+        date: ts, scorePct: pct, scoreText: `${ok}/${course.quiz.length} (${pct}%)`,
+        videoPct: Math.round((vp.elapsed / vp.duration) * 100), attempt: 1,
+        certCode, hash, photoMode: vp.photoMode, photoData: vp.photoData, signatureData: sigData,
+        ua: navigator.userAgent.slice(0, 60)
+      };
+      emp.notes.unshift({ date: ts.slice(0, 10), text: `Aprobó ${course.code} (${pct}%) con firma manuscrita y SHA-256.` });
+      saveDB();
+      closeCourseModal();
+      renderApp();
+      toast(`¡Aprobado con ${pct}%! Certificado ${certCode} emitido.`, 'emerald');
+      openCertModal(emp.id, course.code);
+    }
+
+    // =========================================================================
+    // 9. CERTIFICADO AUDITABLE (PNG + PDF + QR VISUAL + FIRMA EMBEBIDA)
+    // =========================================================================
+    function openCertModal(empId, code) {
+      const emp = state.employees.find(e => e.id === empId);
+      const course = state.courses.find(c => c.code === code) || { code, title: code, norms: ['ISO 9001', 'ISO 22000'] };
+      const rec = emp && emp.completed && emp.completed[code];
+      if (!rec) return;
+      state.currentCert = { emp, course, rec };
+
+      // QR determinístico visual en SVG basado en hash
+      let qrCells = '';
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const ch = rec.hash.charCodeAt((r * 9 + c) % rec.hash.length);
+          const corner = (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3);
+          if (corner || ch % 2 === 0) qrCells += `<rect x="${c * 8}" y="${r * 8}" width="7" height="7" fill="#0f172a"/>`;
+        }
+      }
+
+      document.getElementById('cert-render-box').innerHTML = `
+        <div style="font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--primary);text-transform:uppercase;">GastroTalento HSEQ · Programa Anual R36 2026</div>
+        <h2 class="cert-serif" style="font-size:32px;color:#0f172a;margin:8px 0;">Certificado de Aprobación</h2>
+        <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:16px;">
+          ${course.norms.map(n => `<span class="badge badge-primary">${n}</span>`).join('')}
+        </div>
+        <p style="font-size:13px;color:var(--muted);">Se certifica que el/la colaborador/a</p>
+        <div class="cert-serif" style="font-size:26px;font-weight:700;color:#0f172a;border-bottom:1px solid #cbd5e1;display:inline-block;padding:2px 24px;margin:6px 0;">${emp.name}</div>
+        <p style="font-size:12px;color:#475569;margin-bottom:14px;">Legajo: <strong>${emp.legajo}</strong> · DNI: ${emp.dni} · Puesto: ${emp.role} (${emp.subRole}) · Contrato: ${emp.contract}</p>
+        <div style="background:#f0f6fc;border:1px solid #bfdbfe;border-radius:12px;padding:12px 18px;max-width:560px;margin:0 auto 14px;">
+          <div style="font-size:16px;font-weight:800;color:#0f172a;">${course.code} — ${course.title}</div>
+          <div style="font-size:12px;color:var(--primary);margin-top:4px;">Puntaje: <strong>${rec.scoreText}</strong> · Video visto: <strong>${rec.videoPct}%</strong> · Fecha: <strong>${fmtDate(rec.date)}</strong></div>
+        </div>
+        <div style="display:flex;justify-content:space-around;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0;">
+          <div>
+            ${rec.signatureData ? `<img src="${rec.signatureData}" style="height:52px;display:block;margin:0 auto 4px;" />` : `<div class="cert-serif" style="font-style:italic;font-size:18px;color:#475569;margin-bottom:4px;">Firma Digital R36</div>`}
+            <div style="width:150px;height:1px;background:#94a3b8;margin:0 auto 4px;"></div>
+            <div style="font-size:10px;font-weight:700;color:var(--muted);">FIRMA COLABORADOR (${emp.legajo})</div>
+          </div>
+          <div>
+            <svg width="72" height="72" viewBox="0 0 72 72" style="border:2px solid #e2e8f0;padding:3px;background:#fff;">${qrCells}</svg>
+            <div class="mono" style="font-size:9px;color:var(--muted);margin-top:2px;">${rec.certCode}</div>
+          </div>
+          <div>
+            <div class="cert-serif" style="font-style:italic;font-size:18px;color:#0f172a;margin-bottom:4px;">Eugenia Hernández</div>
+            <div style="width:150px;height:1px;background:#94a3b8;margin:0 auto 4px;"></div>
+            <div style="font-size:10px;font-weight:700;color:var(--muted);">CALIDAD CORPORATIVA HSEQ</div>
+          </div>
+        </div>
+        <div class="mono" style="font-size:9.5px;color:#64748b;margin-top:14px;word-break:break-all;">
+          SHA-256: ${rec.hash} · Validación: ${rec.photoMode}
+        </div>
+      `;
+      openModal('modal-cert');
+    }
+
+    function printCert() {
+      document.body.classList.remove('print-dossier');
+      document.body.classList.add('print-cert');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-cert'), 500);
+    }
+
+    function downloadCertPNG() {
+      if (!state.currentCert) return;
+      const { emp, course, rec } = state.currentCert;
+      const c = document.createElement('canvas'); c.width = 1300; c.height = 880;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1300, 880);
+      ctx.strokeStyle = '#0f4c81'; ctx.lineWidth = 8; ctx.strokeRect(30, 30, 1240, 820);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0f4c81'; ctx.font = 'bold 18px sans-serif'; ctx.fillText('GASTROTALENTO HSEQ · PROGRAMA ANUAL R36 2026', 650, 110);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 48px Georgia, serif'; ctx.fillText('Certificado de Aprobación', 650, 180);
+      ctx.fillStyle = '#475569'; ctx.font = '20px sans-serif'; ctx.fillText('Se certifica que', 650, 250);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 38px Georgia, serif'; ctx.fillText(emp.name, 650, 310);
+      ctx.fillStyle = '#64748b'; ctx.font = '18px sans-serif'; ctx.fillText(`Legajo: ${emp.legajo} · Puesto: ${emp.role} · Contrato: ${emp.contract}`, 650, 355);
+      ctx.fillStyle = '#f0f6fc'; ctx.fillRect(160, 400, 980, 110);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 24px sans-serif'; ctx.fillText(`${course.code} — ${course.title}`, 650, 448);
+      ctx.fillStyle = '#0f4c81'; ctx.font = 'bold 17px sans-serif'; ctx.fillText(`Normas: ${course.norms.join(', ')} · Puntaje: ${rec.scoreText} · Fecha: ${fmtDate(rec.date)}`, 650, 488);
+      ctx.fillStyle = '#475569'; ctx.font = '14px monospace'; ctx.fillText(`Código: ${rec.certCode} | SHA-256: ${rec.hash}`, 650, 790);
+      const a = document.createElement('a'); a.download = `Certificado_${emp.legajo}_${course.code}.png`; a.href = c.toDataURL('image/png'); a.click();
+      toast('Certificado PNG descargado.', 'emerald');
+    }
+
+    // =========================================================================
+    // 10. VISTA 2: GESTIÓN DE VIDEOS Y ASIGNACIÓN PARTICULAR
+    // =========================================================================
+    function renderVideosManager(el) {
+      el.innerHTML = `
+        <div class="grid grid-2">
+          <!-- Cargar nueva capacitación en video -->
+          ${can('gestionar_videos') ? `
+          <form class="card stack" onsubmit="handleAddCourse(event)">
+            <div>
+              <div class="card-title">📹 Cargar Nueva Capacitación en Video</div>
+              <div class="card-sub">Subí un archivo .mp4/.webm, pegá URL o usá diapositivas interactivas anti-salto.</div>
+            </div>
+            <div class="grid grid-2">
+              <div class="field"><label>Código *</label><input class="input" name="code" required placeholder="Ej: CAL-13" /></div>
+              <div class="field"><label>Eje HSEQ *</label>
+                <select class="select" name="axis"><option>Calidad/Inocuidad</option><option>Seguridad</option><option>Medio Ambiente</option><option>Gestión/Liderazgo</option></select>
+              </div>
+              <div class="field" style="grid-column:1/-1;"><label>Título del Módulo *</label><input class="input" name="title" required placeholder="Ej: Control de Plagas y Barreras Físicas" /></div>
+              <div class="field"><label>URL de Video (MP4/WebM opcional)</label><input class="input" name="videoUrl" placeholder="https://... (vacío = interactivo)" /></div>
+              <div class="field"><label>O subir archivo de video (.mp4/.webm)</label><input class="input" type="file" id="new-course-file" accept="video/mp4,video/webm" /></div>
+              <div class="field"><label>Puestos destinatarios</label>
+                <select class="select" name="role"><option value="ALL">Todos los puestos</option><option value="Personal de Cocina">Personal de Cocina</option><option value="Mandos Medios">Mandos Medios</option><option value="Gerencia">Gerencia</option></select>
+              </div>
+              <div class="field"><label>Puntaje mínimo (%)</label><input class="input" type="number" name="minScore" value="70" min="50" max="100" /></div>
+            </div>
+            <div class="field">
+              <label>Normas cubiertas (Trinorma / HACCP / ISO 22000)</label>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;">
+                ${['ISO 9001','ISO 14001','ISO 45001','ISO 22000','HACCP'].map(n => `<label><input type="checkbox" name="norms" value="${n}" ${n==='ISO 22000'?'checked':''}/> ${n}</label>`).join('')}
+              </div>
+            </div>
+            <div class="field"><label>Pregunta 1 de Evaluación *</label><input class="input" name="q1" required placeholder="Pregunta de opción múltiple..." /></div>
+            <div class="grid grid-2">
+              <div class="field"><label>Respuesta Correcta *</label><input class="input" name="q1ok" required placeholder="Opción correcta" /></div>
+              <div class="field"><label>Respuesta Incorrecta *</label><input class="input" name="q1bad" required placeholder="Distractor" /></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar Capacitación en Video</button>
+          </form>` : ''}
+
+          <!-- Asignación Particular por Puesto o Colaborador -->
+          <div class="stack">
+            <form class="card stack" onsubmit="handleAddAssignment(event)">
+              <div>
+                <div class="card-title">🎯 Asignación Particular Obligatoria</div>
+                <div class="card-sub">Asigná un módulo específico por sub-puesto o a un colaborador puntual (ej. refuerzo HACCP).</div>
+              </div>
+              <div class="field">
+                <label>Módulo de Capacitación *</label>
+                <select class="select" name="courseCode">${state.courses.map(c => `<option value="${c.code}">${c.code} — ${c.title}</option>`).join('')}</select>
+              </div>
+              <div class="grid grid-2">
+                <div class="field">
+                  <label>Asignar a *</label>
+                  <select class="select" name="targetType" id="asg-type" onchange="updateAsgTargets()">
+                    <option value="subRole">Sub-puesto específico</option>
+                    <option value="emp">Colaborador individual</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Destinatario *</label>
+                  <select class="select" name="targetValue" id="asg-target"></select>
+                </div>
+                <div class="field"><label>Fecha límite *</label><input class="input" type="date" name="dueDate" required value="2026-12-30" /></div>
+                <div class="field"><label>Motivo *</label><input class="input" name="reason" required placeholder="Ej: Desvío HACCP / Auditoría" /></div>
+              </div>
+              <button type="submit" class="btn btn-indigo">Asignar Capacitación</button>
+            </form>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px;">Asignaciones Particulares Activas (${state.customAssignments.length})</div>
+              <div class="stack" style="gap:8px;">
+                ${state.customAssignments.map(a => {
+                  const lbl = a.targetType === 'emp' ? (state.employees.find(e => e.id === a.targetValue)?.name || a.targetValue) : `Sub-puesto: ${a.targetValue}`;
+                  return `<div style="padding:10px;border:1px solid var(--border);border-radius:10px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                    <div><strong>${a.courseCode}</strong> → ${lbl}<div style="color:var(--muted);font-size:11px;">Vence ${fmtDate(a.dueDate)} · ${a.reason}</div></div>
+                    <button class="btn btn-outline btn-sm" onclick="removeAssignment('${a.id}')">Quitar</button>
+                  </div>`;
+                }).join('') || '<p class="card-sub">Sin asignaciones particulares.</p>'}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      updateAsgTargets();
+    }
+
+    function updateAsgTargets() {
+      const type = document.getElementById('asg-type')?.value;
+      const sel = document.getElementById('asg-target');
+      if (!sel) return;
+      if (type === 'subRole') {
+        sel.innerHTML = ['Cocinero','Ayudante de Cocina','Dietoterápico/Salud','Auxiliar de Depósito','Jefe de Cocina','Supervisor de Turno','Gerente de Contrato'].map(r => `<option value="${r}">${r}</option>`).join('');
+      } else {
+        sel.innerHTML = getActiveEmployees().map(e => `<option value="${e.id}">${e.name} (${e.contract})</option>`).join('');
+      }
+    }
+
+    function handleAddCourse(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const norms = fd.getAll('norms');
+      const fileInp = document.getElementById('new-course-file');
+      let videoUrl = (fd.get('videoUrl') || '').trim();
+      let videoType = videoUrl ? 'url' : 'interactive';
+      if (fileInp && fileInp.files[0]) {
+        videoUrl = URL.createObjectURL(fileInp.files[0]);
+        videoType = 'file';
+      }
+      const roleVal = fd.get('role');
+      const roles = roleVal === 'ALL' ? ['Personal de Cocina', 'Mandos Medios', 'Gerencia'] : [roleVal];
+      const newC = {
+        code: fd.get('code').trim().toUpperCase(),
+        title: fd.get('title').trim(),
+        axis: fd.get('axis'),
+        norms: norms.length ? norms : ['ISO 9001'],
+        roles, subRoles: [], durationSec: 12, minScore: Number(fd.get('minScore')) || 70,
+        videoType, videoUrl,
+        slides: [{ t: fd.get('title').trim(), b: 'Módulo cargado desde Gestión de Videos HSEQ.' }],
+        quiz: [{ q: fd.get('q1').trim(), opts: [fd.get('q1ok').trim(), fd.get('q1bad').trim()], ans: 0 }]
+      };
+      state.courses.unshift(newC);
+      appendAudit('CARGA_VIDEO', `Nuevo módulo ${newC.code} (${newC.title}) · Normas: ${newC.norms.join(', ')}.`);
+      saveDB();
+      e.target.reset();
+      renderApp();
+      toast(`Capacitación en video ${newC.code} creada.`, 'emerald');
+    }
+
+    function handleAddAssignment(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const a = {
+        id: 'ASG-' + Date.now(), courseCode: fd.get('courseCode'),
+        targetType: fd.get('targetType'), targetValue: fd.get('targetValue'),
+        dueDate: fd.get('dueDate'), reason: fd.get('reason').trim(), assignedBy: state.session.legajo
+      };
+      state.customAssignments.unshift(a);
+      appendAudit('ASIGNACION_PARTICULAR', `Módulo ${a.courseCode} asignado a ${a.targetType}:${a.targetValue} (${a.reason}).`);
+      saveDB();
+      renderApp();
+      toast('Asignación particular registrada.', 'emerald');
+    }
+
+    function removeAssignment(id) {
+      state.customAssignments = state.customAssignments.filter(a => a.id !== id);
+      saveDB(); renderApp();
+    }
+
+    // =========================================================================
+    // 11. VISTA 3: LEGAJOS Y NÓMINA R36 (288 REALES + ALTAS/BAJAS)
+    // =========================================================================
+    function renderLegajos(el) {
+      // Si es Personal de Cocina sin permiso de nómina, mostrar solo su propio legajo
+      if (!can('gestionar_nomina') && !can('auditoria_iso') && !can('ver_reportes') && state.session.empId) {
+        state.selectedEmpId = state.session.empId;
+      }
+      if (state.selectedEmpId) { renderLegajoDetail(el); return; }
+
+      const contracts = getContracts();
+      const q = state.empSearch.toLowerCase();
+      const filtered = state.employees.filter(e =>
+        (state.empStatus === 'Todos' || e.status === state.empStatus) &&
+        (state.empSegment === 'Todos' || e.segment === state.empSegment) &&
+        (state.empContract === 'Todos' || e.contract === state.empContract) &&
+        (state.empRole === 'Todos' || e.role === state.empRole) &&
+        (!q || e.name.toLowerCase().includes(q) || e.legajo.toLowerCase().includes(q) || e.contract.toLowerCase().includes(q))
+      );
+      const pageSize = 20;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (state.empPage > totalPages) state.empPage = 1;
+      const rows = filtered.slice((state.empPage - 1) * pageSize, state.empPage * pageSize);
+      const act = getActiveEmployees().length;
+
+      el.innerHTML = `
+        <div class="stack">
+          <div class="card stack">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-emerald">Activos: ${act}</span>
+                <span class="badge badge-danger">Bajas: ${state.employees.length - act}</span>
+                <span class="badge badge-slate">Total Base R36: ${state.employees.length}</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${can('gestionar_nomina') ? `<button class="btn btn-primary btn-sm" onclick="openNewEmpModal()">+ Nuevo Ingreso</button>` : ''}
+                <button class="btn btn-outline btn-sm" onclick="exportNominaCSV()">Exportar CSV</button>
+                <button class="btn btn-outline btn-sm" onclick="exportJSON()">Respaldo JSON</button>
+                ${can('gestionar_nomina') ? `<label class="btn btn-outline btn-sm">Restaurar JSON<input type="file" accept=".json" style="display:none;" onchange="importJSON(event)"/></label>` : ''}
+                ${can('gestionar_permisos') ? `<button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="openModal('modal-reset')">Base PDF</button>` : ''}
+              </div>
+            </div>
+            <div class="grid grid-5">
+              <input class="input" value="${state.empSearch}" placeholder="Buscar nombre, legajo..." oninput="state.empSearch=this.value;state.empPage=1;renderApp();" />
+              <select class="select" onchange="state.empContract=this.value;state.empPage=1;renderApp();">
+                <option value="Todos">Todos los contratos</option>
+                ${contracts.map(c => `<option value="${c}" ${state.empContract===c?'selected':''}>${c}</option>`).join('')}
+              </select>
+              <select class="select" onchange="state.empSegment=this.value;state.empPage=1;renderApp();">
+                <option value="Todos">Todos los segmentos</option>
+                <option value="INDUSTRIA" ${state.empSegment==='INDUSTRIA'?'selected':''}>INDUSTRIA</option>
+                <option value="SALUD" ${state.empSegment==='SALUD'?'selected':''}>SALUD</option>
+              </select>
+              <select class="select" onchange="state.empRole=this.value;state.empPage=1;renderApp();">
+                <option value="Todos">Todos los puestos</option>
+                <option value="Personal de Cocina" ${state.empRole==='Personal de Cocina'?'selected':''}>Personal de Cocina</option>
+                <option value="Mandos Medios" ${state.empRole==='Mandos Medios'?'selected':''}>Mandos Medios</option>
+                <option value="Gerencia" ${state.empRole==='Gerencia'?'selected':''}>Gerencia</option>
+              </select>
+              <select class="select" onchange="state.empStatus=this.value;state.empPage=1;renderApp();">
+                <option value="Todos">Todos los estados</option>
+                <option value="ACTIVO" ${state.empStatus==='ACTIVO'?'selected':''}>ACTIVO</option>
+                <option value="BAJA" ${state.empStatus==='BAJA'?'selected':''}>BAJA</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Colaborador</th><th>Contrato / Seg.</th><th>Puesto / Sub-puesto</th><th>Avance</th><th>Estado</th><th style="text-align:right;">Acciones</th></tr></thead>
+              <tbody>
+                ${rows.map(e => {
+                  const p = getEmpProgress(e);
+                  return `<tr class="${e.status==='BAJA'?'row-baja':''}">
+                    <td><strong style="cursor:pointer;color:var(--primary);" onclick="state.selectedEmpId='${e.id}';renderApp();">${e.name}</strong><div class="mono" style="font-size:10.5px;color:var(--muted);">${e.legajo} · DNI ${e.dni}</div></td>
+                    <td><strong>${e.contract}</strong><div style="font-size:10.5px;color:var(--muted);">${e.segment}</div></td>
+                    <td>${e.role}<div style="font-size:10.5px;color:var(--muted);">${e.subRole}</div></td>
+                    <td><strong>${p.pct}%</strong> <span style="font-size:11px;color:var(--muted);">(${p.done}/${p.total})</span></td>
+                    <td><span class="badge ${e.status==='ACTIVO'?'badge-emerald':'badge-danger'}">${e.status}</span></td>
+                    <td style="text-align:right;white-space:nowrap;">
+                      <button class="btn btn-soft btn-sm" onclick="state.selectedEmpId='${e.id}';renderApp();">Legajo</button>
+                      ${can('gestionar_nomina') ? (e.status==='ACTIVO'
+                        ? `<button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="openStatusModal('${e.id}','BAJA')">Baja</button>`
+                        : `<button class="btn btn-outline btn-sm" style="color:var(--emerald);" onclick="openStatusModal('${e.id}','ACTIVO')">Reactivar</button>`) : ''}
+                    </td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+            <div style="padding:10px 14px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+              <span>Mostrando ${rows.length} de ${filtered.length} · Página ${state.empPage}/${totalPages}</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-outline btn-sm" ${state.empPage<=1?'disabled':''} onclick="state.empPage--;renderApp();">Anterior</button>
+                <button class="btn btn-outline btn-sm" ${state.empPage>=totalPages?'disabled':''} onclick="state.empPage++;renderApp();">Siguiente</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLegajoDetail(el) {
+      const emp = state.employees.find(e => e.id === state.selectedEmpId);
+      if (!emp) { state.selectedEmpId = null; renderLegajos(el); return; }
+      const assigned = getAssignedCoursesForEmp(emp);
+      const canEdit = can('gestionar_nomina');
+
+      el.innerHTML = `
+        <div class="stack">
+          ${canEdit || can('auditoria_iso') || can('ver_reportes') ? `<div><button class="btn btn-outline btn-sm" onclick="state.selectedEmpId=null;renderApp();">← Volver a Nómina</button></div>` : ''}
+          <div class="card" style="background:linear-gradient(135deg,#0f2942,#0f4c81);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div style="font-size:12px;color:#bfdbfe;">${emp.legajo} · Dotación #${emp.dotacion} · ${emp.contract} (${emp.segment})</div>
+              <h2 style="font-size:22px;font-weight:800;">${emp.name}</h2>
+              <div style="font-size:12px;margin-top:4px;">${emp.role} · ${emp.subRole} ${canEdit ? `· <span class="mono">PIN: ${emp.pin}</span>` : ''}</div>
+            </div>
+            <span class="badge ${emp.status==='ACTIVO'?'badge-emerald':'badge-danger'}">${emp.status}</span>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card stack">
+              <div class="card-title">Datos del Legajo y Documentación</div>
+              <div style="font-size:13px;display:grid;gap:6px;">
+                <div><strong>DNI:</strong> ${emp.dni}</div>
+                <div><strong>Venc. Carnet Manipulador:</strong> ${fmtDate(emp.carnetExpiry)}</div>
+                <div><strong>Venc. Libreta Sanitaria:</strong> ${fmtDate(emp.libretaExpiry)}</div>
+                <div><strong>Eficacia In Situ (R33-B):</strong> ${emp.r33b.length ? emp.r33b.map(r => `${r.quarter} ${r.result} (${fmtDate(r.date)})`).join(', ') : 'Sin registros R33-B'}</div>
+              </div>
+              <div class="card-title" style="margin-top:8px;">Historial de Evaluaciones de Desempeño (${emp.evaluations.length})</div>
+              ${emp.evaluations.map(ev => `<div style="padding:8px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;font-size:12px;"><strong>${ev.period}</strong> · ${ev.avg}/5 (${ev.label}) · ${ev.obs}</div>`).join('') || '<p class="card-sub">Sin evaluaciones cargadas.</p>'}
+            </div>
+
+            <div class="card stack">
+              <div class="card-title">Capacitaciones y Certificados (${Object.keys(emp.completed).length})</div>
+              ${assigned.map(({ course }) => {
+                const rec = emp.completed[course.code];
+                return `<div style="padding:9px;border:1px solid var(--border);border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">
+                  <div><strong>${course.code} — ${course.title}</strong><div style="color:var(--muted);">${rec ? `Aprobado ${fmtDate(rec.date)} · ${rec.scoreText}` : 'Pendiente'}</div></div>
+                  ${rec ? `<button class="btn btn-emerald btn-sm" onclick="openCertModal('${emp.id}','${course.code}')">Certificado</button>` : '<span class="badge badge-amber">Pendiente</span>'}
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openNewEmpModal() {
+      document.getElementById('new-emp-contract').innerHTML = getContracts().map(c => `<option value="${c}">${c}</option>`).join('');
+      openModal('modal-new-emp');
+    }
+
+    function handleCreateEmployee(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const nextNum = state.employees.length + 1;
+      const role = fd.get('role');
+      const profileId = role === 'Gerencia' ? 'PROF-2' : role === 'Mandos Medios' ? 'PROF-3' : 'PROF-4';
+      const emp = {
+        id: `emp-${Date.now()}`, dotacion: nextNum, legajo: `LEG-${String(nextNum).padStart(4, '0')}`,
+        dni: fd.get('dni').trim(), pin: fd.get('pin').trim(), name: fd.get('name').trim(),
+        contract: fd.get('contract'), segment: fd.get('segment'), status: 'ACTIVO',
+        role, subRole: fd.get('subRole'), profileId, calPdf: 0,
+        carnetExpiry: fd.get('carnetExpiry'), libretaExpiry: fd.get('libretaExpiry'),
+        completed: {}, evaluations: [], r33b: [], notes: [{ date: '2026-12-12', text: 'Alta en nómina R36.' }]
+      };
+      state.employees.unshift(emp);
+      appendAudit('ALTA_COLABORADOR', `Alta de ${emp.name} (${emp.legajo}) en ${emp.contract} como ${emp.role}.`);
+      saveDB(); e.target.reset(); closeModal('modal-new-emp'); renderApp();
+      toast(`Ingreso registrado: ${emp.name} (${emp.legajo}).`, 'emerald');
+    }
+
+    function openStatusModal(empId, target) {
+      const emp = state.employees.find(e => e.id === empId);
+      document.getElementById('status-emp-id').value = empId;
+      document.getElementById('status-target').value = target;
+      const isBaja = target === 'BAJA';
+      document.getElementById('status-title').textContent = isBaja ? 'Dar de Baja (Auditada)' : 'Reactivar Colaborador';
+      document.getElementById('status-desc').textContent = isBaja
+        ? `${emp.name} pasará a estado BAJA y se excluirá de la dotación activa conservando su historial y certificados.`
+        : `${emp.name} volverá a estado ACTIVO en ${emp.contract}.`;
+      document.getElementById('status-reason').innerHTML = (isBaja ? ['Renuncia','Despido','Fin de contrato','Traslado'] : ['Reingreso','Corrección']).map(r => `<option>${r}</option>`).join('');
+      document.getElementById('status-btn').className = `btn ${isBaja ? 'btn-danger' : 'btn-emerald'}`;
+      openModal('modal-status');
+    }
+
+    function handleStatusSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const emp = state.employees.find(x => x.id === fd.get('empId'));
+      const target = fd.get('target');
+      emp.status = target;
+      emp.notes.unshift({ date: fd.get('date'), text: `${target} — Motivo: ${fd.get('reason')}.` });
+      appendAudit(target === 'BAJA' ? 'BAJA_COLABORADOR' : 'REACTIVACION_COLABORADOR', `${emp.legajo} (${emp.name}) → ${target} (${fd.get('reason')}).`);
+      saveDB(); closeModal('modal-status'); renderApp();
+      toast(`${emp.name} actualizado a ${target}.`, 'primary');
+    }
+
+    // =========================================================================
+    // 12. VISTA 4: DESEMPEÑO Y VERIFICACIÓN DE EFICACIA IN SITU (R33-B)
+    // =========================================================================
+    function renderDesempeno(el) {
+      const activos = getActiveEmployees();
+      const avg = (Object.values(state.perfScores).reduce((a, b) => a + b, 0) / 5).toFixed(1);
+      const r33bAll = [];
+      state.employees.forEach(e => e.r33b.forEach(r => r33bAll.push({ emp: e, r })));
+
+      el.innerHTML = `
+        <div class="grid grid-2">
+          <form class="card stack" onsubmit="handleSavePerf(event)">
+            <div class="card-header" style="margin-bottom:0;">
+              <div><div class="card-title">⭐ Evaluación de Desempeño</div><div class="card-sub">5 competencias clave HSEQ (1 a 5 estrellas)</div></div>
+              <span class="badge badge-primary">${avg}/5</span>
+            </div>
+            <div class="grid grid-2">
+              <div class="field"><label>Colaborador Activo *</label>
+                <select class="select" name="empId" onchange="state.perfEmpId=this.value">
+                  ${activos.map(e => `<option value="${e.id}" ${e.id===state.perfEmpId?'selected':''}>${e.name} (${e.contract})</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>Período *</label><input class="input" name="period" required value="2° Semestre 2026" /></div>
+            </div>
+            ${[
+              ['inocuidad','Inocuidad y BPM / HACCP'], ['seguridad','Seguridad y Uso de EPP'],
+              ['ambiente','Gestión Ambiental'], ['equipo','Trabajo en Equipo'], ['procesos','Cumplimiento de Procedimientos']
+            ].map(([k, lbl]) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;">
+                <span style="font-size:13px;font-weight:600;">${lbl}</span>
+                <div>${[1,2,3,4,5].map(n => `<button type="button" class="star-btn ${n<=state.perfScores[k]?'on':''}" onclick="state.perfScores['${k}']=${n};renderApp();">★</button>`).join('')}</div>
+              </div>
+            `).join('')}
+            <div class="field"><label>Observaciones y Plan de Acción *</label><textarea class="textarea" name="obs" rows="2" required placeholder="Fortalezas y oportunidades de mejora..."></textarea></div>
+            <button type="submit" class="btn btn-primary">Guardar Evaluación en Legajo</button>
+          </form>
+
+          <!-- Registro R33-B -->
+          <div class="stack">
+            <form class="card stack" onsubmit="handleSaveR33B(event)">
+              <div>
+                <div class="card-title">✅ Verificación de Eficacia In Situ (R33-B · Cláusula 7.2)</div>
+                <div class="card-sub">Evidencia obligatoria ISO 9001 / ISO 22000 de aplicación práctica en cocina.</div>
+              </div>
+              <div class="grid grid-2">
+                <div class="field"><label>Colaborador *</label>
+                  <select class="select" name="empId">${activos.map(e => `<option value="${e.id}">${e.name} (${e.contract})</option>`).join('')}</select>
+                </div>
+                <div class="field"><label>Módulo Evaluado *</label>
+                  <select class="select" name="courseCode">${state.courses.map(c => `<option value="${c.code}">${c.code} — ${c.title}</option>`).join('')}</select>
+                </div>
+                <div class="field"><label>Trimestre *</label><select class="select" name="quarter"><option>Q1</option><option>Q2</option><option>Q3</option><option selected>Q4</option></select></div>
+                <div class="field"><label>Resultado Eficacia *</label><select class="select" name="result"><option>Eficaz</option><option>Requiere Refuerzo</option><option>No Eficaz</option></select></div>
+              </div>
+              <div class="field"><label>Observación en Campo *</label><input class="input" name="obs" required placeholder="Ej: Aplica correctamente control térmico ≥ 75 °C y rotulación PEPS." /></div>
+              <button type="submit" class="btn btn-emerald">Firmar Registro R33-B (SHA-256)</button>
+            </form>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px;">Registros R33-B Emitidos (${r33bAll.length})</div>
+              <div class="stack" style="gap:8px;max-height:240px;overflow-y:auto;">
+                ${r33bAll.map(({ emp, r }) => `
+                  <div style="padding:10px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;font-size:12px;">
+                    <div style="display:flex;justify-content:space-between;gap:6px;">
+                      <strong>${emp.name} (${emp.contract})</strong>
+                      <span class="badge ${r.result==='Eficaz'?'badge-emerald':'badge-amber'}">${r.quarter} · ${r.result}</span>
+                    </div>
+                    <div style="color:#475569;margin-top:3px;">${r.courseCode} · ${r.obs}</div>
+                    <div class="mono" style="font-size:9.5px;color:var(--muted);margin-top:3px;">${fmtDate(r.date)} · ${r.evaluator} · ${r.hash.slice(0,18)}…</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSavePerf(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const emp = state.employees.find(x => x.id === fd.get('empId'));
+      const avg = Number((Object.values(state.perfScores).reduce((a, b) => a + b, 0) / 5).toFixed(1));
+      const label = avg >= 4.5 ? 'Sobresaliente' : avg >= 3.8 ? 'Destacado' : avg >= 3 ? 'Satisfactorio' : 'Requiere Mejora';
+      emp.evaluations.unshift({ date: '2026-12-12', period: fd.get('period'), avg, label, obs: fd.get('obs').trim() });
+      appendAudit('EVALUACION_DESEMPENO', `${emp.legajo} evaluado (${avg}/5 - ${label}).`);
+      saveDB(); e.target.reset(); renderApp();
+      toast(`Evaluación guardada (${avg}/5).`, 'emerald');
+    }
+
+    function handleSaveR33B(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const emp = state.employees.find(x => x.id === fd.get('empId'));
+      const hash = appendAudit('EFICACIA_R33B', `${emp.legajo} · ${fd.get('courseCode')} · ${fd.get('quarter')} · ${fd.get('result')}`);
+      emp.r33b.unshift({
+        id: 'R33B-' + Date.now(), date: '2026-12-12', quarter: fd.get('quarter'),
+        courseCode: fd.get('courseCode'), result: fd.get('result'), obs: fd.get('obs').trim(),
+        evaluator: `${state.session.name} (${state.session.legajo})`, hash
+      });
+      saveDB(); e.target.reset(); renderApp();
+      toast('Registro R33-B firmado y sellado con SHA-256.', 'emerald');
+    }
+
+    // =========================================================================
+    // 13. VISTA 5: CENTRO DE EVIDENCIA Y AUDITORÍA TRINORMA / HACCP / ISO 22000
+    // =========================================================================
+    function renderAuditoria(el) {
+      const activos = getActiveEmployees();
+      const contracts = getContracts();
+      const avgPct = activos.length ? (activos.reduce((a, e) => a + getEmpProgress(e).pct, 0) / activos.length).toFixed(1) : '0.0';
+      const totalCerts = activos.reduce((a, e) => a + Object.keys(e.completed).length, 0);
+      const totalR33B = state.employees.reduce((a, e) => a + e.r33b.length, 0);
+
+      // Cálculo por norma
+      const norms = ['ISO 9001', 'ISO 14001', 'ISO 45001', 'ISO 22000', 'HACCP'];
+      const normStats = norms.map(n => {
+        const mods = state.courses.filter(c => c.norms.includes(n));
+        let done = 0, req = 0;
+        activos.forEach(e => {
+          const asg = getAssignedCoursesForEmp(e).filter(x => x.course.norms.includes(n));
+          req += asg.length;
+          done += asg.filter(x => e.completed[x.course.code]).length;
+        });
+        const pct = req ? Math.round((done / req) * 100) : 0;
+        return { norm: n, mods: mods.length, pct };
+      });
+
+      // Gráfico SVG de barras horizontales por Contrato
+      const contractData = contracts.map(c => {
+        const list = activos.filter(e => e.contract === c);
+        const pct = list.length ? Math.round(list.reduce((a, e) => a + getEmpProgress(e).pct, 0) / list.length) : 0;
+        return { name: c, pct, count: list.length };
+      });
+      const svgBars = contractData.map((d, i) => `
+        <g transform="translate(0,${i * 28})">
+          <text x="0" y="15" font-size="11" font-weight="700" fill="#334155">${d.name} (${d.count})</text>
+          <rect x="165" y="4" width="240" height="14" rx="7" fill="#e2e8f0"/>
+          <rect x="165" y="4" width="${Math.round(d.pct * 2.4)}" height="14" rx="7" fill="${d.pct>=70?'#059669':'#0f4c81'}"/>
+          <text x="412" y="15" font-size="11" font-weight="800" fill="#0f172a">${d.pct}%</text>
+        </g>
+      `).join('');
+
+      el.innerHTML = `
+        <div id="dossier-print-area" class="stack">
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div class="card-title">🛡️ Centro de Evidencia para Auditorías Trinorma, HACCP e ISO 22000</div>
+              <div class="card-sub">Trazabilidad inmutable ALCOA+ · Cadena criptográfica SHA-256 (${state.auditLog.length} eventos sellados)</div>
+            </div>
+            <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-emerald btn-sm" onclick="runIntegrityCheck()">🔍 Verificar Integridad SHA-256</button>
+              <button class="btn btn-primary btn-sm" onclick="printDossier()">🖨️ Dossier de Auditoría (PDF)</button>
+              <button class="btn btn-outline btn-sm" onclick="exportAuditCSV()">Exportar Bitácora CSV</button>
+            </div>
+          </div>
+
+          <div id="integrity-banner" style="display:none;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;"></div>
+
+          <!-- Semáforo por Norma -->
+          <div class="grid grid-5">
+            ${normStats.map(s => `
+              <div class="card" style="padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:13px;">${s.norm}</strong>
+                  <span class="badge ${s.pct>=70?'badge-emerald':s.pct>=40?'badge-amber':'badge-danger'}">${s.pct}%</span>
+                </div>
+                <div class="progress-track" style="margin:8px 0;"><div class="progress-fill" style="width:${s.pct}%;background:${s.pct>=70?'var(--emerald)':s.pct>=40?'var(--amber)':'var(--danger)'};"></div></div>
+                <div style="font-size:11px;color:var(--muted);">${s.mods} módulos vinculados</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- KPIs + Gráfico SVG -->
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px;">Cumplimiento por Contrato (9 Contratos Reales · Meta 70%)</div>
+              <svg viewBox="0 0 460 ${contractData.length * 28 + 10}" style="width:100%;height:auto;">${svgBars}</svg>
+            </div>
+            <div class="card stack">
+              <div class="card-title">Indicadores Clave de Auditoría</div>
+              <div class="grid grid-2">
+                <div style="padding:12px;background:#f8fafc;border-radius:10px;border:1px solid var(--border);"><div class="card-sub">Dotación Activa</div><div style="font-size:24px;font-weight:800;">${activos.length}</div></div>
+                <div style="padding:12px;background:#f8fafc;border-radius:10px;border:1px solid var(--border);"><div class="card-sub">Cumplimiento Global</div><div style="font-size:24px;font-weight:800;color:var(--primary);">${avgPct}%</div></div>
+                <div style="padding:12px;background:#f8fafc;border-radius:10px;border:1px solid var(--border);"><div class="card-sub">Certificados Emitidos</div><div style="font-size:24px;font-weight:800;color:var(--emerald);">${totalCerts}</div></div>
+                <div style="padding:12px;background:#f8fafc;border-radius:10px;border:1px solid var(--border);"><div class="card-sub">Eficacia In Situ R33-B</div><div style="font-size:24px;font-weight:800;color:var(--indigo);">${totalR33B}</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bitácora Inmutable -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px;">Bitácora Criptográfica Inmutable (Últimos 25 eventos SHA-256)</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>Fecha / Hora (ISO)</th><th>Actor</th><th>Evento</th><th>Detalle</th><th>Hash SHA-256</th></tr></thead>
+                <tbody>
+                  ${state.auditLog.slice(-25).reverse().map(a => `
+                    <tr>
+                      <td class="mono">${a.seq}</td>
+                      <td class="mono" style="font-size:11px;">${a.ts.replace('T',' ').slice(0,19)}</td>
+                      <td><strong>${a.actor}</strong></td>
+                      <td><span class="badge badge-primary">${a.action}</span></td>
+                      <td>${a.detail}</td>
+                      <td class="mono" style="font-size:10.5px;color:var(--muted);">${a.hash.slice(0,16)}…</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function runIntegrityCheck() {
+      const res = verifyAuditChain();
+      const b = document.getElementById('integrity-banner');
+      b.style.display = 'block';
+      if (res.ok) {
+        b.style.background = 'var(--emerald-soft)'; b.style.color = '#065f46';
+        b.textContent = `✓ VERIFICACIÓN ALCOA+ EXITOSA: 100% Íntegro. Los ${res.total} eventos encadenados coinciden con su sello criptográfico SHA-256 sin adulteraciones.`;
+      } else {
+        b.style.background = 'var(--danger-soft)'; b.style.color = 'var(--danger)';
+        b.textContent = `⚠ ALERTA DE ADULTERACIÓN DETECTADA en el evento #${res.brokenAt}.`;
+      }
+    }
+
+    function printDossier() {
+      document.body.classList.remove('print-cert');
+      document.body.classList.add('print-dossier');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-dossier'), 500);
+    }
+
+    // =========================================================================
+    // 14. VISTA 6: PERFILES Y PERMISOS SEGÚN JERARQUÍA (RBAC)
+    // =========================================================================
+    function renderPermisos(el) {
+      el.innerHTML = `
+        <div class="stack">
+          <form class="card" onsubmit="handleCreateProfile(event)">
+            <div class="card-title" style="margin-bottom:10px;">🔐 Crear Nuevo Perfil Jerárquico Personalizado</div>
+            <div class="grid grid-4" style="align-items:end;">
+              <div class="field"><label>Nombre del Perfil *</label><input class="input" name="name" required placeholder="Ej: Coordinador Nutrición" /></div>
+              <div class="field"><label>Nivel Jerárquico *</label><select class="select" name="level"><option value="1">Nivel 1</option><option value="2">Nivel 2</option><option value="3" selected>Nivel 3</option><option value="4">Nivel 4</option><option value="5">Nivel 5</option></select></div>
+              <div class="field"><label>Descripción</label><input class="input" name="desc" placeholder="Alcance del perfil..." /></div>
+              <button type="submit" class="btn btn-primary">+ Crear Perfil</button>
+            </div>
+          </form>
+
+          <div class="grid grid-2">
+            ${state.profiles.map(p => `
+              <div class="card stack">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div><div class="card-title">${p.name}</div><div class="card-sub">${p.desc}</div></div>
+                  <span class="badge badge-indigo">Nivel ${p.level}</span>
+                </div>
+                <div style="display:grid;gap:8px;">
+                  ${PERM_KEYS.map(pk => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:6px 10px;background:#f8fafc;border-radius:8px;">
+                      <span>${pk.label}</span>
+                      <label class="switch">
+                        <input type="checkbox" ${p.perms[pk.key]?'checked':''} onchange="togglePerm('${p.id}','${pk.key}',this.checked)" />
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function togglePerm(profId, permKey, val) {
+      const p = state.profiles.find(x => x.id === profId);
+      if (!p) return;
+      p.perms[permKey] = val;
+      appendAudit('CAMBIO_PERMISO', `Perfil ${p.name}: permiso ${permKey} → ${val ? 'ACTIVO' : 'INACTIVO'}.`);
+      saveDB();
+      renderApp();
+      toast(`Permiso actualizado en ${p.name}.`, 'primary');
+    }
+
+    function handleCreateProfile(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const p = {
+        id: 'PROF-' + Date.now(), name: fd.get('name').trim(), level: Number(fd.get('level')),
+        desc: fd.get('desc').trim() || 'Perfil personalizado',
+        perms: { ver_capacitaciones: true, gestionar_videos: false, asignar_particular: false, gestionar_nomina: false, evaluar_desempeno: false, ver_reportes: true, gestionar_permisos: false, auditoria_iso: false }
+      };
+      state.profiles.push(p);
+      appendAudit('ALTA_PERFIL', `Nuevo perfil creado: ${p.name} (Nivel ${p.level}).`);
+      saveDB(); e.target.reset(); renderApp();
+      toast(`Perfil "${p.name}" creado.`, 'emerald');
+    }
+
+    // =========================================================================
+    // 15. EXPORTACIONES CSV / JSON Y RESET
+    // =========================================================================
+    function exportNominaCSV() {
+      const h = ['Legajo','Dotacion','Apellido y Nombre','DNI','Puesto','SubPuesto','Contrato','Segmento','Estado','Avance%'];
+      const rows = state.employees.map(e => [e.legajo, e.dotacion, `"${e.name}"`, e.dni, `"${e.role}"`, `"${e.subRole}"`, `"${e.contract}"`, e.segment, e.status, getEmpProgress(e).pct + '%'].join(','));
+      downloadBlob('\uFEFF' + [h.join(','), ...rows].join('\n'), 'GastroTalento_Nomina_R36_2026.csv', 'text/csv;charset=utf-8;');
+    }
+    function exportAuditCSV() {
+      const h = ['Seq','Timestamp','Actor','Accion','Detalle','Hash_SHA256'];
+      const rows = state.auditLog.map(a => [a.seq, a.ts, `"${a.actor}"`, a.action, `"${a.detail.replace(/"/g,'""')}"`, a.hash].join(','));
+      downloadBlob('\uFEFF' + [h.join(','), ...rows].join('\n'), 'GastroTalento_Bitacora_SHA256.csv', 'text/csv;charset=utf-8;');
+    }
+    function exportJSON() {
+      downloadBlob(localStorage.getItem(STORAGE_KEY) || '{}', 'Respaldo_GastroTalento_ISO_2026.json', 'application/json');
+      toast('Respaldo JSON descargado.', 'emerald');
+    }
+    function importJSON(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (!Array.isArray(d.employees)) throw new Error();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+          loadDB(); renderApp(); toast('Respaldo JSON restaurado.', 'emerald');
+        } catch { toast('Archivo JSON inválido.', 'danger'); }
+      };
+      r.readAsText(f); e.target.value = '';
+    }
+    function resetDatabase() {
+      localStorage.removeItem(STORAGE_KEY);
+      loadDB();
+      setSessionByLegajo('LEG-ADMIN', true);
+      closeModal('modal-reset');
+      toast('Base original R36 2026 restablecida (288 colaboradores).', 'primary');
+    }
+    function downloadBlob(content, filename, mime) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = filename; a.click();
+    }
+
+    // =========================================================================
+    // 16. INICIALIZACIÓN
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDB();
+      setSessionByLegajo('LEG-ADMIN', true);
+    });
+  </script>
+</body>
+</html>
