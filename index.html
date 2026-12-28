@@ -1877,4 +1877,39 @@ CREATE POLICY "Acceso total Storage Capacitacion" ON storage.objects FOR ALL TO 
     });
   </script>
 </body>
-</html>
+<div id="modalBlanquearPin" class="modal-backdrop" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div class="modal-card" style="background:#fff; border-radius:14px; max-width:440px; width:100%; padding:20px; box-shadow:0 20px 45px rgba(0,0,0,.25);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; font-size:18px;">🔑 Blanquear PIN de Legajo</h3>
+      <button type="button" onclick="cerrarModalBlanquearPin()" style="border:none; background:none; font-size:20px; cursor:pointer;">✕</button>
+    </div>
+
+    <p id="blanqueoResumenLegajo" style="margin:0 0 12px; font-size:13.5px; color:#475569;"></p>
+
+    <div id="formBlanqueoPin">
+      <label style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">Motivo del blanqueo</label>
+      <select id="blanqueoMotivo" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:10px;">
+        <option value="Olvido de PIN del colaborador">Olvido de PIN del colaborador</option>
+        <option value="Bloqueo temporal por 5 intentos fallidos">Bloqueo temporal por 5 intentos fallidos</option>
+        <option value="Rotación preventiva de seguridad">Rotación preventiva de seguridad</option>
+      </select>
+
+      <label style="display:block; font-size:12.5px; font-weight:600; margin-bottom:4px;">PIN del Administrador / RRHH / Calidad</label>
+      <input id="blanqueoAdminPin" type="password" inputmode="numeric" maxlength="6" placeholder="Ingresá tu PIN" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:12px;" />
+
+      <div id="blanqueoError" style="display:none; color:#dc2626; font-size:12.5px; margin-bottom:10px;"></div>
+
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" onclick="cerrarModalBlanquearPin()" style="padding:8px 14px; border:1px solid #cbd5e1; background:#fff; border-radius:8px; cursor:pointer;">Cancelar</button>
+        <button type="button" onclick="confirmarBlanqueoPin()" style="padding:8px 14px; border:none; background:#0f4c81; color:#fff; font-weight:600; border-radius:8px; cursor:pointer;">Confirmar y generar PIN</button>
+      </div>
+    </div>
+
+    <div id="resultadoBlanqueoPin" style="display:none; background:#f0fdf4; border:1px solid #86efac; border-radius:10px; padding:14px;">
+      <div style="font-size:13px; color:#166534; font-weight:600;">PIN blanqueado y bloqueo liberado</div>
+      <div style="font-size:28px; font-weight:800; letter-spacing:4px; color:#0f172a; margin:8px 0;" id="nuevoPinGeneradoTexto">----</div>
+      <div style="font-size:12px; color:#334155; margin-bottom:12px;">Entregalo en privado al colaborador. Al cerrar esta ventana ya no volverá a mostrarse.</div>
+      <button type="button" onclick="cerrarModalBlanqueoPin()" style="padding:8px 14px; border:none; background:#15803d; color:#fff; font-weight:600; border-radius:8px; cursor:pointer;">Listo, cerrar</button>
+    </div>
+  </div>
+</div>
